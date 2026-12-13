@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="18 18 72 72">
+  <!-- The app's launcher icon: off-white with a dark bowl across the top; the
+       logo is dark, and off-white where it crosses the bowl. -->
+  <defs>
+    <clipPath id="tile"><rect x="18" y="18" width="72" height="72" rx="16"/></clipPath>
+    <clipPath id="bowl"><path d="M0 0H108V20H90A36 29 0 0 1 18 20H0Z"/></clipPath>
+    <g id="logo" transform="translate(54 54) scale(1.05) translate(-54 -54)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="none" d="M37.69 52.99 39.7 37.12h28.6l2.01 15.87"/>
+      <path d="M37.69 52.99 36.12 65.5l10.34 5.38 1.58-12.5z"/>
+      <path d="M70.31 52.99 71.88 65.5l-10.34 5.38-1.58-12.5z"/>
+    </g>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="108" height="108" fill="#F5F5F5"/>
+    <path fill="#161616" d="M0 0H108V20H90A36 29 0 0 1 18 20H0Z"/>
+    <use xlink:href="#logo" fill="#161616" stroke="#161616"/>
+    <g clip-path="url(#bowl)"><use xlink:href="#logo" fill="#F5F5F5" stroke="#F5F5F5"/></g>
+  </g>
+</svg>
