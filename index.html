@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ode Tunes: free offline music player for Android, no ads</title>
+<meta name="description" content="Ode Tunes is a free, open-source music player for the songs on your Android phone. No internet, no ads, no tracking. FLAC and ALAC, a 10-band equalizer, gapless playback, crossfade, synced lyrics, widgets and Android Auto.">
+<link rel="canonical" href="https://odetunes.github.io/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='33 34 42 40'%3E%3Cg fill='%237b6bc4' stroke='%237b6bc4' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='none' d='M37.69 52.99 39.7 37.12h28.6l2.01 15.87'/%3E%3Cpath d='M37.69 52.99 36.12 65.5l10.34 5.38 1.58-12.5z'/%3E%3Cpath d='M70.31 52.99 71.88 65.5l-10.34 5.38-1.58-12.5z'/%3E%3C/g%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://odetunes.github.io/">
+<meta property="og:title" content="Ode Tunes: free offline music player for Android">
+<meta property="og:description" content="Play the music on your phone. No internet, no ads, no tracking. Free and open source.">
+<meta property="og:image" content="https://odetunes.github.io/images/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Ode Tunes",
+  "url": "https://odetunes.github.io/",
+  "description": "A free, open-source offline music player for Android. No internet, no ads, no tracking.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Music player",
+  "operatingSystem": "Android 7.0 or newer",
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-13",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "downloadUrl": "https://github.com/odetunes/android/releases/latest",
+  "installUrl": "https://github.com/odetunes/android/releases/latest",
+  "codeRepository": "https://github.com/odetunes/android",
+  "screenshot": "https://odetunes.github.io/images/albums.webp",
+  "featureList": [
+    "Works fully offline, with no internet permission",
+    "No ads, no accounts, no tracking",
+    "Plays MP3, AAC, FLAC, Opus, Vorbis, WAV, ALAC, AC-3, E-AC-3 and DTS",
+    "10-band equalizer remembered for each speaker or headphones",
+    "Gapless playback, crossfade, ReplayGain and skip silence",
+    "Synced and plain lyrics from .lrc files or tags",
+    "A-B repeat with saved sections",
+    "Home-screen widgets, lock-screen controls and Android Auto",
+    "Backup and restore of playlists, history and settings"
+  ],
+  "author": { "@type": "Person", "name": "Krishna", "url": "https://github.com/jkrishna31" }
+}
+</script>
+
+<style>
+  /* Light by default; dark when the system is dark. */
+  :root {
+    --bg: #f6f5fb;
+    --surface: #ffffff;
+    --text: #1b1a22;
+    --muted: #5a5866;
+    --accent: #5d4fa8;
+    --accent-ink: #ffffff;
+    --logo: #7b6bc4;
+    --line: #e3e1ec;
+    --shadow: 0 1.5rem 3rem -1rem rgb(40 30 90 / 0.35);
+    --ui-bg: #ffffff;
+    --ui-text: #1b1a22;
+    --ui-muted: #6b6878;
+    --ui-accent: #6a5acd;
+    --ui-chip: #ebe7fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414;
+      --surface: #1e1e22;
+      --text: #ececf1;
+      --muted: #a9a9b6;
+      --accent: #cbbcf6;
+      --accent-ink: #231a3d;
+      --logo: #cbbcf6;
+      --line: #2e2e35;
+      --shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.7);
+      --ui-bg: #201e28;
+      --ui-text: #ecebf3;
+      --ui-muted: #a19fb0;
+      --ui-accent: #cbbcf6;
+      --ui-chip: #36324a;
+    }
+  }
+  * { box-sizing: border-box; }
+  /* Keep every picture's own shape: width from CSS, height from the picture. */
+  img { height: auto; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.25rem; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+  h1, h2, h3 { line-height: 1.2; }
+
+  /* A phone: a dark frame around a screen picture or a drawn screen. */
+  .phone {
+    width: 16rem;
+    aspect-ratio: 560 / 1252;
+    padding: 0.5rem;
+    border-radius: 2.4rem;
+    background: #0c0c0f;
+    box-shadow: var(--shadow), inset 0 0 0 1px #3a3a44;
+  }
+  .phone > img, .phone > .screen {
+    display: block; width: 100%; height: 100%;
+    border-radius: 1.95rem;
+    object-fit: cover;
+    overflow: hidden;
+  }
+
+  /* Top */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 0 4rem;
+    text-align: center;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  /* Behind the text: phones and widgets at three depths. Far ones are small,
+     blurred and faint; near ones are large, sharp and run off the edges.
+     Sizes are in em, so the whole scene scales with the screen width.
+     A soft patch of the page colour behind the text keeps it readable. */
+  .scene {
+    position: absolute; inset: 0;
+    font-size: clamp(9px, 1.1vw, 16px);
+    pointer-events: none;
+  }
+  .scene > * {
+    position: absolute;
+    left: var(--x); top: var(--y); width: var(--w);
+    transform: rotate(var(--r));
+  }
+  /* On narrow screens the text spans the width, so the scene stays faint. */
+  @media (max-width: 48rem) { .scene { opacity: 0.3; } }
+  .scene .phone { padding: 0.5em; border-radius: 2.4em; }
+  .scene .phone > img { border-radius: 1.95em; }
+  .scene .round { border-radius: 50%; }
+  .scene .far { filter: blur(5px) saturate(0.7); opacity: 0.35; }
+  .scene .mid { filter: blur(1.5px); opacity: 0.6; box-shadow: var(--shadow); }
+  .scene .near { filter: blur(0.6px) saturate(0.9); opacity: 0.8; box-shadow: var(--shadow); }
+
+  /* Pieces of the app's interface, drawn here so they stay sharp and follow the theme. */
+  .scene .ui {
+    background: var(--ui-bg); color: var(--ui-text);
+    border-radius: 1.2em; padding: 0.9em 1.1em;
+    font-size: 0.95em; line-height: 1.35; text-align: left;
+  }
+  .ui .label { font-size: 0.75em; color: var(--ui-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ui .row { display: flex; justify-content: space-between; align-items: center; gap: 1em; }
+  .ui .row + .row { margin-top: 0.6em; }
+  .ui .muted { color: var(--ui-muted); font-size: 0.85em; }
+  .ui .on { color: var(--ui-accent); }
+  .ui .chip { display: inline-block; padding: 0.25em 0.7em; border-radius: 999px; background: var(--ui-chip); color: var(--ui-accent); font-weight: 600; font-size: 0.85em; }
+  .ui.pill { border-radius: 999px; padding: 0.6em 1.1em; display: flex; align-items: center; gap: 0.6em; white-space: nowrap; }
+  .ui.pill svg { width: 1.2em; height: 1.2em; flex: none; }
+  /* A-B repeat: the part between [ and ] is filled. */
+  .ab .track { position: relative; height: 0.35em; margin: 1.1em 0 0.9em; border-radius: 1em; background: var(--ui-chip); }
+  .ab .loop { position: absolute; left: 28%; right: 30%; top: 0; bottom: 0; background: var(--ui-accent); opacity: 0.55; }
+  .ab .played { position: absolute; left: 0; width: 28%; top: 0; bottom: 0; border-radius: 1em 0 0 1em; background: var(--ui-accent); }
+  .ab .mark { position: absolute; top: -0.45em; width: 0.4em; height: 1.25em; border: 0.18em solid var(--ui-accent); }
+  .ab .a { left: 28%; border-right: 0; border-radius: 0.2em 0 0 0.2em; }
+  .ab .b { right: 30%; border-left: 0; border-radius: 0 0.2em 0.2em 0; }
+  .ab .handle { position: absolute; left: 52%; top: -0.55em; width: 0.22em; height: 1.45em; border-radius: 1em; background: var(--ui-text); }
+  /* Equalizer: ten bands. */
+  .eq .bands { display: flex; align-items: flex-end; gap: 0.45em; height: 5.5em; margin-top: 0.6em; }
+  .eq .bands i { flex: 1; height: var(--h); border-radius: 0.4em; background: var(--ui-accent); }
+  .eq .hz { display: flex; justify-content: space-between; margin-top: 0.4em; font-size: 0.65em; color: var(--ui-muted); }
+  /* Speed and pitch sliders. */
+  .slider { position: relative; height: 0.35em; margin: 0.5em 0 0.2em; border-radius: 1em; background: var(--ui-chip); }
+  .slider span { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); border-radius: 1em; background: var(--ui-accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.45em; }
+  .tags .chip { font-size: 0.95em; }
+  .scene::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 30em 22em at 50% 48%, var(--bg) 35%, transparent 100%),
+      linear-gradient(to bottom, transparent 75%, var(--bg));
+  }
+  .logo { width: 4.5rem; height: auto; color: var(--logo); }
+  .hero h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin: 1rem 0 0.5rem; letter-spacing: -0.02em; }
+  .pitch { font-size: clamp(1.15rem, 3vw, 1.4rem); margin: 0 auto; max-width: 34rem; }
+  .sub { color: var(--muted); margin: 0.75rem auto 2rem; max-width: 34rem; }
+  .get { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: center; }
+  .button {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    height: 3.5rem; padding: 0 1.5rem; border-radius: 1.75rem;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 600; text-decoration: none;
+  }
+  .button svg { width: 1.3rem; height: 1.3rem; }
+  .get img { height: 3.5rem; width: auto; display: block; }
+  .soon { color: var(--muted); font-size: 0.95rem; margin-top: 1rem; }
+
+  /* Screenshots: four a row, two on narrow screens. */
+  .shots {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    list-style: none; margin: 0; padding: 0 0 3rem;
+  }
+  @media (max-width: 48rem) { .shots { grid-template-columns: repeat(2, 1fr); } }
+  .shots img { width: 100%; height: auto; display: block; border-radius: 1rem; }
+
+  section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+  section > .wrap > h2 { font-size: 1.75rem; margin: 0 0 1.5rem; }
+
+  /* Features: a picture on one side, words on the other, swapping sides each row. */
+  .feature {
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem 4rem;
+    padding: 2.5rem 0;
+  }
+  .feature:nth-of-type(even) .art { order: 2; }
+  .art { display: flex; justify-content: center; }
+  .feature h3 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 0 0 0.75rem; letter-spacing: -0.01em; }
+  .feature .lead { font-size: 1.15rem; margin: 0 0 1rem; }
+  .feature ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+  .feature li + li { margin-top: 0.35rem; }
+  @media (max-width: 48rem) {
+    .feature { grid-template-columns: 1fr; text-align: left; }
+    .feature:nth-of-type(even) .art { order: 0; }
+    .phone { width: 13.5rem; }
+  }
+
+  /* Widgets laid out like stickers. */
+  .stickers { position: relative; width: 20rem; height: 22rem; }
+  .stickers img { position: absolute; box-shadow: var(--shadow); }
+  .stickers .bar { width: 18rem; top: 0; left: 1rem; border-radius: 999px; transform: rotate(-4deg); }
+  .stickers .square { width: 9.5rem; top: 6.5rem; left: 0; border-radius: 1rem; transform: rotate(-6deg); }
+  .stickers .round { width: 9.5rem; top: 9rem; right: 0; border-radius: 50%; transform: rotate(7deg); }
+
+  /* A drawn lock screen whose media controls show only "Ode Tunes". */
+  .lock {
+    background: linear-gradient(160deg, #2c2a4a, #14131f 60%, #0d0d12);
+    color: #f2f1f7;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 3.2rem 0.9rem 0;
+    font-family: system-ui, sans-serif;
+  }
+  .lock .time { font-size: 3.6rem; font-weight: 300; line-height: 1; }
+  .lock .date { font-size: 0.8rem; opacity: 0.75; margin-top: 0.4rem; }
+  .media {
+    margin-top: 2.2rem; width: 100%;
+    background: rgb(255 255 255 / 0.1);
+    border-radius: 1.2rem; padding: 0.9rem 1rem;
+  }
+  .media .app { display: flex; align-items: center; gap: 0.45rem; font-size: 0.7rem; opacity: 0.8; }
+  .media .app svg { width: 0.9rem; height: auto; }
+  .media .title { font-size: 1rem; font-weight: 600; margin: 0.5rem 0 0.7rem; }
+  .media .track { height: 0.22rem; border-radius: 1rem; background: rgb(255 255 255 / 0.25); overflow: hidden; }
+  .media .track span { display: block; width: 38%; height: 100%; background: #cbbcf6; }
+  .media .controls { display: flex; justify-content: center; align-items: center; gap: 1.4rem; margin-top: 0.7rem; }
+  .media .controls svg { width: 1.2rem; height: 1.2rem; }
+  .media .controls .play { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #cbbcf6; color: #231a3d; display: grid; place-items: center; }
+
+  /* FAQ */
+  details { background: var(--surface); border-radius: 0.75rem; padding: 0.9rem 1.25rem; }
+  details + details { margin-top: 0.6rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 0.6rem 0 0.2rem; }
+
+  .about p { max-width: 44rem; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <!-- far -->
+    <img class="far round" src="images/screens/widget-round.webp" width="300" height="300" alt="" style="--x:3%; --y:2em; --w:6em; --r:-6deg">
+    <div class="ui pill far" style="--x:29%; --y:0.5em; --w:auto; --r:-4deg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Sleep in 30 min</div>
+    <div class="ui pill far" style="--x:22%; --y:33em; --w:auto; --r:5deg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg> Crossfade · 6 s</div>
+    <div class="ui far" style="--x:56%; --y:34.5em; --w:11em; --r:-3deg"><div class="row"><span>Speed</span><span class="on">1.25×</span></div><div class="slider" style="--v:62%"><span></span></div><div class="row"><span>Pitch</span><span class="on">+2</span></div><div class="slider" style="--v:58%"><span></span></div></div>
+    <!-- middle -->
+    <div class="ui mid" style="--x:12%; --y:5em; --w:14em; --r:-6deg"><div class="label">Sections</div><div class="row"><span>Intro</span><span class="muted">0:00 – 0:24</span></div><div class="row"><span class="on">Chorus</span><span class="muted">Repeating</span></div><div class="row"><span>Synth solo</span><span class="muted">2:42 – 3:25</span></div></div>
+    <div class="ui eq mid" style="--x:70%; --y:2em; --w:12em; --r:7deg"><div class="label">Equalizer · Headphones</div><div class="bands"><i style="--h:80%"></i><i style="--h:72%"></i><i style="--h:62%"></i><i style="--h:50%"></i><i style="--h:42%"></i><i style="--h:42%"></i><i style="--h:48%"></i><i style="--h:56%"></i><i style="--h:64%"></i><i style="--h:70%"></i></div><div class="hz"><span>31</span><span>250</span><span>1k</span><span>16k</span></div></div>
+    <div class="ui tags mid" style="--x:15%; --y:25em; --w:12em; --r:4deg"><span class="chip">FLAC</span><span class="chip">ALAC</span><span class="chip">Opus</span><span class="chip">DTS</span><span class="chip">AC-3</span><span class="chip">WAV</span></div>
+    <div class="ui mid" style="--x:71%; --y:17em; --w:12.5em; --r:-4deg"><div class="label" style="display:flex;align-items:center;gap:0.4em"><span style="width:1em;display:inline-flex"><svg viewBox="33 34 42 40"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M37.69 52.99 39.7 37.12h28.6l2.01 15.87"/><path d="M37.69 52.99 36.12 65.5l10.34 5.38 1.58-12.5z"/><path d="M70.31 52.99 71.88 65.5l-10.34 5.38-1.58-12.5z"/></g></svg></span>Ode Tunes</div><div style="font-weight:600;margin:0.4em 0 0.6em">Ode Tunes</div><div class="slider" style="--v:38%"><span></span></div></div>
+    <!-- near -->
+    <div class="phone near" style="--x:85%; --y:-5em; --w:19em; --r:14deg"><img src="images/screens/albums.webp" width="560" height="1252" alt=""></div>
+    <div class="phone near" style="--x:-9%; --y:19em; --w:18em; --r:-16deg"><img src="images/screens/lyrics.webp" width="560" height="1252" alt=""></div>
+    <div class="ui ab near" style="--x:63%; --y:30em; --w:17em; --r:-5deg"><div class="row"><span class="chip">A-B</span><span class="muted">Chorus · 1:11 – 1:58</span></div><div class="track"><span class="played"></span><span class="loop"></span><span class="mark a"></span><span class="mark b"></span><span class="handle"></span></div><div class="row muted"><span>1:32</span><span>4:20</span></div></div>
+  </div>
+  <div class="wrap">
+    <svg class="logo" viewBox="33 34 42 40" aria-hidden="true">
+      <g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="none" d="M37.69 52.99 39.7 37.12h28.6l2.01 15.87"/>
+        <path d="M37.69 52.99 36.12 65.5l10.34 5.38 1.58-12.5z"/>
+        <path d="M70.31 52.99 71.88 65.5l-10.34 5.38-1.58-12.5z"/>
+      </g>
+    </svg>
+    <h1>Ode Tunes</h1>
+    <p class="pitch">Play the music on your phone. No internet, no ads, no tracking.</p>
+    <p class="sub">A free, open-source music player for Android 7.0 and newer, for the songs you already have.</p>
+    <div class="get">
+      <a class="button" href="https://github.com/odetunes/android/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        Download from GitHub
+      </a>
+      <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.odetunes.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fodetunes%2Fandroid%22%2C%22author%22%3A%22odetunes%22%2C%22name%22%3A%22Ode%20Tunes%22%7D"><img src="images/get-it-on-obtainium.png" width="145" height="56" alt="Get it on Obtainium"></a>
+    </div>
+    <p class="soon">Google Play and F-Droid are on the way.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <ul class="shots" aria-label="Screenshots">
+      <li><img src="images/albums.webp" width="540" height="960" alt="Albums in a grid of cover art, with the mini player at the bottom. Caption: No internet. No ads. No tracking."></li>
+      <li><img src="images/sections.webp" width="540" height="960" alt="The player with a list of saved parts of a song: Intro, Chorus and Synth solo. Caption: Loop any part, save it by name."></li>
+      <li><img src="images/lyrics.webp" width="540" height="960" alt="Lyrics highlighting the line being sung. Caption: Synced lyrics that follow along."></li>
+      <li><img src="images/light-album.webp" width="540" height="960" alt="An album page in the light theme. Caption: Light or dark, your way."></li>
+      <li><img src="images/equalizer.webp" width="540" height="960" loading="lazy" alt="The equalizer with ten bands and a preamp, tuned for the phone speaker. Caption: A 10-band equalizer for every output."></li>
+      <li><img src="images/settings.webp" width="540" height="960" loading="lazy" alt="Playback settings: hi-res output, skip silence, volume levelling, crossfade. Caption: Crossfade, gapless, ReplayGain and more."></li>
+      <li><img src="images/playlists.webp" width="540" height="960" loading="lazy" alt="Playlists, with Favorite, Recent and Top 50 at the top, and the floating mini player. Caption: Playlists, favourites and your top songs."></li>
+      <li><img src="images/widgets.webp" width="540" height="960" loading="lazy" alt="Four home-screen widgets: a wide bar, a square, a circle and a large card. Caption: Widgets in every shape and size."></li>
+    </ul>
+  </div>
+
+  <section aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">What it does</h2>
+
+      <div class="feature">
+        <div class="art"><div class="phone"><img src="images/screens/playlists.webp" width="560" height="1252" loading="lazy" alt="The Playlists tab: Favorite, Recent and Top 50, then the user's own playlists."></div></div>
+        <div>
+          <h3>Your library, your way</h3>
+          <p class="lead">Browse by song, album, artist, folder or playlist, each with sort and search.</p>
+          <ul>
+            <li>Choose which folders count, and hide songs you never want to see</li>
+            <li>Select several songs at once to play, queue, add to a playlist or delete</li>
+            <li>Recent and most-played lists, and M3U playlist import and export</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="art"><div class="phone"><img src="images/screens/equalizer.webp" width="560" height="1252" loading="lazy" alt="The 10-band equalizer, tuned for the phone speaker."></div></div>
+        <div>
+          <h3>Sound the way you like it</h3>
+          <p class="lead">A 10-band equalizer that remembers its settings for each speaker and pair of headphones.</p>
+          <ul>
+            <li>Gapless albums, crossfade, skip silence and ReplayGain volume levelling</li>
+            <li>Speed and pitch, separately or together like a record</li>
+            <li>Repeat any part of a song, and save parts by name</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="art"><div class="phone"><img src="images/screens/lyrics.webp" width="560" height="1252" loading="lazy" alt="The player showing synced lyrics, with the current line highlighted."></div></div>
+        <div>
+          <h3>Plays what you have</h3>
+          <p class="lead">MP3, AAC, FLAC, Opus, Vorbis and WAV, plus ALAC, AC-3, E-AC-3 and DTS through a built-in FFmpeg decoder.</p>
+          <ul>
+            <li>Hi-res output plays high-resolution files at full quality</li>
+            <li>Synced or plain lyrics, from .lrc files or the song's own tags</li>
+            <li>Sleep timer, shuffle, repeat and a queue you can reorder</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="art">
+          <div class="stickers">
+            <img class="bar" src="images/screens/widget-bar.webp" width="480" height="128" loading="lazy" alt="A wide widget with the song name and playback buttons.">
+            <img class="square" src="images/screens/widget-square.webp" width="300" height="352" loading="lazy" alt="A square widget with cover art and playback buttons.">
+            <img class="round" src="images/screens/widget-round.webp" width="300" height="300" loading="lazy" alt="A round widget with cover art and playback buttons.">
+          </div>
+        </div>
+        <div>
+          <h3>Everywhere you listen</h3>
+          <p class="lead">Home-screen widgets in several shapes, each with its own settings.</p>
+          <ul>
+            <li>Controls on the lock screen and in the notification</li>
+            <li>Android Auto: browse, search and play by voice</li>
+            <li>A mini player you can drag to any corner</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="art">
+          <div class="phone" role="img" aria-label="A locked phone whose music controls show only the name Ode Tunes, with no song details.">
+            <div class="screen lock">
+              <div class="time">9:41</div>
+              <div class="date">Sunday, 13 December</div>
+              <div class="media">
+                <div class="app">
+                  <svg viewBox="33 34 42 40"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M37.69 52.99 39.7 37.12h28.6l2.01 15.87"/><path d="M37.69 52.99 36.12 65.5l10.34 5.38 1.58-12.5z"/><path d="M70.31 52.99 71.88 65.5l-10.34 5.38-1.58-12.5z"/></g></svg>
+                  Ode Tunes
+                </div>
+                <div class="title">Ode Tunes</div>
+                <div class="track"><span></span></div>
+                <div class="controls">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 6l-9 6 9 6z"/></svg>
+                  <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14M6 6l9 6-9 6z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Private by design</h3>
+          <p class="lead">Ode Tunes has no internet permission, so nothing can leave your phone.</p>
+          <ul>
+            <li>Hide what's playing from the lock screen and notification, while locked or always</li>
+            <li>Protect hidden songs with your screen lock</li>
+            <li>Back up playlists, favourites, history and settings to a file you choose</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="art"><div class="phone"><img src="images/screens/light-album.webp" width="560" height="1252" loading="lazy" alt="An album page in the light theme, coloured to match the cover art."></div></div>
+        <div>
+          <h3>Made to fit you</h3>
+          <p class="lead">Light, dark or system theme, with colours taken from the cover art if you like.</p>
+          <ul>
+            <li>Customisable navigation tabs</li>
+            <li>13 languages, with right-to-left layouts</li>
+            <li>Works with large text, screen readers and landscape</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq">
+    <div class="wrap">
+      <h2 id="faq">Questions</h2>
+      <details>
+        <summary>Is Ode Tunes really free?</summary>
+        <p>Yes. There are no ads, no in-app purchases and no paid version. It's open source under the GPL-3.0 licence. If you'd like to support it, there are optional donation links in the app.</p>
+      </details>
+      <details>
+        <summary>Does it work without internet?</summary>
+        <p>Yes, completely. Ode Tunes doesn't even have Android's internet permission. It plays the music files stored on your phone or SD card, and nothing you do in it leaves the phone.</p>
+      </details>
+      <details>
+        <summary>Can it stream music from Spotify, YouTube or the web?</summary>
+        <p>No. It's made only for music files you already have on your phone.</p>
+      </details>
+      <details>
+        <summary>Does it play FLAC, ALAC and other lossless files?</summary>
+        <p>Yes. It plays FLAC, ALAC and WAV, as well as MP3, AAC, Opus, Vorbis, AC-3, E-AC-3 and DTS, with gapless playback between tracks.</p>
+      </details>
+      <details>
+        <summary>Does it work with Android Auto?</summary>
+        <p>Yes. You can browse your library, search, and play by voice from your car's screen.</p>
+      </details>
+      <details>
+        <summary>Which Android versions does it support?</summary>
+        <p>Android 7.0 and newer. If you're not sure which download to pick, the universal APK works on every phone.</p>
+      </details>
+      <details>
+        <summary>Can I move my playlists and history to a new phone?</summary>
+        <p>Yes. Backup in the app saves your playlists, favourites, hidden songs, play history, equalizer presets and settings to a file you choose. Restore it on the new phone.</p>
+      </details>
+      <details>
+        <summary>How do I get updates?</summary>
+        <p>Install it through Obtainium, which checks GitHub and updates the app for you, or download each new version from the GitHub releases page.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about">
+    <div class="wrap">
+      <h2 id="about">About</h2>
+      <p>Ode Tunes is made by one developer, <a href="https://github.com/jkrishna31">Krishna</a>, a web engineer by trade. Android and Kotlin were new ground, so the app was built with the help of <a href="https://claude.com">Claude</a>, Anthropic's AI assistant, as a coding partner for that side. Every feature was designed, reviewed and tested on real devices by Krishna. All of its code is <a href="https://github.com/odetunes/android">public on GitHub</a>, so anyone can check what it does.</p>
+      <p>Found a bug or have an idea? <a href="https://github.com/odetunes/android/issues">Open an issue on GitHub</a>.</p>
+      <p>Ode Tunes is free, with no ads, and it will stay that way. If it's useful to you, you can support its development on <a href="https://buymeacoffee.com/jkrishna31">Buy Me a Coffee</a>, <a href="https://www.patreon.com/jkrishna31">Patreon</a> or <a href="https://liberapay.com/jkrishna31">Liberapay</a>. Starring <a href="https://github.com/odetunes/android">the project on GitHub</a> or telling a friend about it helps too.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Site">
+      <a href="https://github.com/odetunes/android">Source code</a>
+      <a href="https://github.com/odetunes/android/releases">Releases</a>
+      <a href="privacy/">Privacy policy</a>
+      <a href="https://buymeacoffee.com/jkrishna31">Buy Me a Coffee</a>
+      <a href="https://www.patreon.com/jkrishna31">Patreon</a>
+      <a href="https://liberapay.com/jkrishna31">Liberapay</a>
+    </nav>
+    <p>Ode Tunes is free software under the GPL-3.0 licence. Android is a trademark of Google LLC.</p>
+  </div>
+</footer>
+
+</body>
+</html>
