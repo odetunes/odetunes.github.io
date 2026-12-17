@@ -1,0 +1,90 @@
+/* What every page of the site shares: colours, type, the top bar and the
+   footer. Each page adds only its own layout. */
+
+/* Light by default; dark when the system is dark. */
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --text: #1b1a22;
+  --body: #393b47;
+  --muted: #585a68;
+  --tertiary: #6c6f82;
+  --accent: #4a5aa8;
+  --accent-ink: #ffffff;
+  --logo: #6675c4;
+  --line: #e1e3ee;
+  --chip: #e4e8f8;
+  --shadow: 0 1.5rem 3rem -1rem rgb(30 40 90 / 0.35);
+  --shadow-small: 0 0.75rem 1.75rem -0.75rem rgb(30 40 90 / 0.3);
+
+  /* Type and spacing: one scale, made smaller on narrow screens (below). */
+  --size: 1.0625rem;  --leading: 1.65;
+  --h1: 2.75rem;      --intro: 1.1875rem;
+  --h2: 1.875rem;     --lede: 1.0625rem;
+  --h3: 1.25rem;      --small: 0.9375rem;
+  --flow: 0.75rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121318;
+    --surface: #1b1c22;
+    --text: #ececf1;
+    --body: #cfd0da;
+    --muted: #a7aab9;
+    --tertiary: #8a8d9e;
+    --accent: #bac5ee;
+    --accent-ink: #1b2240;
+    --logo: #bac5ee;
+    --line: #2b2d36;
+    --chip: #272a37;
+    --shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.7);
+    --shadow-small: 0 0.75rem 1.75rem -0.75rem rgb(0 0 0 / 0.8);
+  }
+}
+@media (max-width: 52rem) {
+  :root {
+    --size: 1rem;       --leading: 1.6;
+    --h1: 2.125rem;     --intro: 1.0625rem;
+    --h2: 1.5rem;       --lede: 1rem;
+    --h3: 1.125rem;     --small: 0.875rem;
+    --flow: 0.625rem;
+  }
+}
+
+* { box-sizing: border-box; }
+/* Scripts hide things with the hidden attribute; a page's own display must not undo it. */
+[hidden] { display: none !important; }
+/* Keep every picture's own shape: width from CSS, height from the picture. */
+img { height: auto; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--size)/var(--leading) system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.25rem; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.in { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Top bar of the inner pages: the way back to the home page, and where you are. */
+.top { border-bottom: 1px solid var(--line); }
+.top .in { padding-top: 0.9rem; padding-bottom: 0.9rem; display: flex; align-items: center; gap: 0.6rem; }
+.home { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text); text-decoration: none; font-weight: 600; }
+.home svg { width: 1.5rem; height: auto; color: var(--logo); }
+.top .here { color: var(--muted); }
+.top .here::before { content: "/"; margin-right: 0.6rem; opacity: 0.5; }
+
+/* A page title and the line under it. */
+.page-title { font-size: var(--h1); line-height: 1.1; letter-spacing: -0.025em; margin: 0; }
+.page-intro { color: var(--muted); margin: 0.85rem 0 0; max-width: 38rem; font-size: var(--intro); line-height: 1.55; }
+
+/* Footer, the same on every page. */
+footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; text-align: center; color: var(--muted); font-size: var(--small); }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
+footer nav a { color: var(--muted); text-decoration: none; }
+footer nav a:hover { color: var(--accent); text-decoration: underline; }
+/* The licence line: the quietest text on the page. */
+footer p { margin: 0; font-size: 0.8125rem; color: var(--tertiary); }

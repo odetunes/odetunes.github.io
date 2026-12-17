@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://odetunes.github.io/">
 <meta name="google-site-verification" content="9zEC5RkeQHCBxTD8MkSe8SO83EjOoxjvKCAmaQOdvG0">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f5fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121318" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -60,68 +60,44 @@
 }
 </script>
 
+<link rel="stylesheet" href="site.css">
 <style>
-  /* Light by default; dark when the system is dark. */
+  /* Shared colours, type and footer are in site.css. These are the colours of
+     the app's interface pieces drawn in the hero. */
   :root {
-    --bg: #f6f5fb;
-    --surface: #ffffff;
-    --text: #1b1a22;
-    --muted: #5a5866;
-    --accent: #5d4fa8;
-    --accent-ink: #ffffff;
-    --logo: #7b6bc4;
-    --line: #e3e1ec;
-    --shadow: 0 1.5rem 3rem -1rem rgb(40 30 90 / 0.35);
     --ui-bg: #ffffff;
     --ui-text: #1b1a22;
-    --ui-muted: #6b6878;
-    --ui-accent: #6a5acd;
-    --ui-chip: #ebe7fa;
+    --ui-muted: #686b7c;
+    --ui-accent: #5566b8;
+    --ui-chip: #e4e8f8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141414;
-      --surface: #1e1e22;
-      --text: #ececf1;
-      --muted: #a9a9b6;
-      --accent: #cbbcf6;
-      --accent-ink: #231a3d;
-      --logo: #cbbcf6;
-      --line: #2e2e35;
-      --shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.7);
-      --ui-bg: #201e28;
-      --ui-text: #ecebf3;
-      --ui-muted: #a19fb0;
-      --ui-accent: #cbbcf6;
-      --ui-chip: #36324a;
+      --ui-bg: #1d1f28;
+      --ui-text: #eceef5;
+      --ui-muted: #a0a3b3;
+      --ui-accent: #bac5ee;
+      --ui-chip: #313649;
     }
   }
-  * { box-sizing: border-box; }
-  /* Keep every picture's own shape: width from CSS, height from the picture. */
-  img { height: auto; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  a { color: var(--accent); }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.25rem; }
   .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
-  h1, h2, h3 { line-height: 1.2; }
 
-  /* A phone: a dark frame around a screen picture or a drawn screen. */
+  /* A phone: a dark frame around a screen picture or a drawn screen. The
+     screen's corners are rounded like a real phone's, about 6% of its width:
+     the pictures' status bar sits close to the top, and rounder corners cut
+     into the clock. The frame's corners follow, plus its border. */
   .phone {
+    --screen-r: 0.75rem;
     width: 16rem;
     aspect-ratio: 560 / 1252;
     padding: 0.5rem;
-    border-radius: 2.4rem;
+    border-radius: calc(var(--screen-r) + 0.5rem);
     background: #0c0c0f;
     box-shadow: var(--shadow), inset 0 0 0 1px #3a3a44;
   }
   .phone > img, .phone > .screen {
     display: block; width: 100%; height: 100%;
-    border-radius: 1.95rem;
+    border-radius: var(--screen-r);
     object-fit: cover;
     overflow: hidden;
   }
@@ -150,8 +126,7 @@
   }
   /* On narrow screens the text spans the width, so the scene stays faint. */
   @media (max-width: 48rem) { .scene { opacity: 0.3; } }
-  .scene .phone { padding: 0.5em; border-radius: 2.4em; }
-  .scene .phone > img { border-radius: 1.95em; }
+  .scene .phone { --screen-r: 0.85em; padding: 0.5em; border-radius: calc(var(--screen-r) + 0.5em); }
   .scene .round { border-radius: 50%; }
   .scene .far { filter: blur(5px) saturate(0.7); opacity: 0.35; }
   .scene .mid { filter: blur(1.5px); opacity: 0.6; box-shadow: var(--shadow); }
@@ -218,7 +193,7 @@
   .shots img { width: 100%; height: auto; display: block; border-radius: 1rem; }
 
   section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
-  section > .wrap > h2 { font-size: 1.75rem; margin: 0 0 1.5rem; }
+  section > .wrap > h2 { font-size: var(--h2); letter-spacing: -0.015em; text-align: center; margin: 0 0 1.75rem; }
 
   /* Features: a picture on one side, words on the other, swapping sides each row. */
   .feature {
@@ -234,19 +209,19 @@
   @media (max-width: 48rem) {
     .feature { grid-template-columns: 1fr; text-align: left; }
     .feature:nth-of-type(even) .art { order: 0; }
-    .phone { width: 13.5rem; }
+    .phone { width: 13.5rem; --screen-r: 0.6rem; }
   }
 
   /* Widgets laid out like stickers. */
   .stickers { position: relative; width: 20rem; height: 22rem; }
-  .stickers img { position: absolute; box-shadow: var(--shadow); }
-  .stickers .bar { width: 18rem; top: 0; left: 1rem; border-radius: 999px; transform: rotate(-4deg); }
-  .stickers .square { width: 9.5rem; top: 6.5rem; left: 0; border-radius: 1rem; transform: rotate(-6deg); }
-  .stickers .round { width: 9.5rem; top: 9rem; right: 0; border-radius: 50%; transform: rotate(7deg); }
+  .stickers img { position: absolute; filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 0.35)); }
+  .stickers .bar { width: 18rem; top: 0; left: 1rem; transform: rotate(-4deg); }
+  .stickers .square { width: 9.5rem; top: 6.5rem; left: 0; transform: rotate(-6deg); }
+  .stickers .round { width: 9.5rem; top: 9rem; right: 0; transform: rotate(7deg); }
 
   /* A drawn lock screen whose media controls show only "Ode Tunes". */
   .lock {
-    background: linear-gradient(160deg, #2c2a4a, #14131f 60%, #0d0d12);
+    background: linear-gradient(160deg, #262c4a, #13141f 60%, #0d0e12);
     color: #f2f1f7;
     display: flex; flex-direction: column; align-items: center;
     padding: 3.2rem 0.9rem 0;
@@ -263,30 +238,54 @@
   .media .app svg { width: 0.9rem; height: auto; }
   .media .title { font-size: 1rem; font-weight: 600; margin: 0.5rem 0 0.7rem; }
   .media .track { height: 0.22rem; border-radius: 1rem; background: rgb(255 255 255 / 0.25); overflow: hidden; }
-  .media .track span { display: block; width: 38%; height: 100%; background: #cbbcf6; }
+  .media .track span { display: block; width: 38%; height: 100%; background: #bac5ee; }
   .media .controls { display: flex; justify-content: center; align-items: center; gap: 1.4rem; margin-top: 0.7rem; }
   .media .controls svg { width: 1.2rem; height: 1.2rem; }
-  .media .controls .play { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #cbbcf6; color: #231a3d; display: grid; place-items: center; }
+  .media .controls .play { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #bac5ee; color: #1b2240; display: grid; place-items: center; }
 
   /* Why Ode Tunes: short points on cards, as many a row as fit. */
-  .why .intro { max-width: 44rem; color: var(--muted); margin: -0.75rem 0 1.75rem; }
+  .why .intro { max-width: 40rem; color: var(--muted); margin: -0.75rem auto 2.75rem; text-align: center; font-size: var(--lede); }
   .why ul {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2.75rem 2.5rem;
     list-style: none; margin: 0; padding: 0;
   }
-  .why li { background: var(--surface); border-radius: 0.75rem; padding: 1.1rem 1.25rem; }
-  .why h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+  /* No boxes: a short accent line above each point. */
+  .why li { position: relative; padding-top: 1.1rem; }
+  .why li::before { content: ""; position: absolute; top: 0; left: 0; width: 2rem; height: 3px; border-radius: 2px; background: var(--accent); }
+  .why h3 { font-size: 1.125rem; margin: 0 0 0.45rem; }
   .why p { margin: 0; color: var(--muted); }
 
   /* FAQ */
-  details { background: var(--surface); border-radius: 0.75rem; padding: 0.9rem 1.25rem; }
-  details + details { margin-top: 0.6rem; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { color: var(--muted); margin: 0.6rem 0 0.2rem; }
+  /* Questions: a list with lines between, a chevron that turns when open. */
+  .faq { max-width: 46rem; margin: 0 auto; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+    padding: 1.15rem 0.25rem; cursor: pointer; font-weight: 600; list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  summary::after {
+    content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin-right: 0.3rem;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: translateY(-25%) rotate(45deg); transition: transform 0.2s;
+  }
+  details[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
+  /* Padding, not margin: the opening animation measures padding, and a margin would
+     snap in at its end. */
+  details p { color: var(--body); margin: 0; padding: 0 0.25rem 1.3rem; max-width: 42rem; }
+  /* Where the browser can, the answer slides open instead of appearing at once. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; overflow: clip; transition: height 0.25s ease, content-visibility 0.25s allow-discrete; }
+    details[open]::details-content { height: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary::after, details::details-content { transition: none; }
+  }
 
-  .about p { max-width: 44rem; color: var(--muted); }
-  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 0.75rem; }
+  .more { margin: 1.5rem 0 0; font-size: 1.1rem; text-align: center; }
+  .about p { max-width: 44rem; margin-left: auto; margin-right: auto; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -324,9 +323,9 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
         Download from GitHub
       </a>
-      <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.odetunes.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fodetunes%2Fandroid%22%2C%22author%22%3A%22odetunes%22%2C%22name%22%3A%22Ode%20Tunes%22%7D"><img src="images/get-it-on-obtainium.png" width="145" height="56" alt="Get it on Obtainium"></a>
+      <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.odetunes.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fodetunes%2Fandroid%22%2C%22author%22%3A%22odetunes%22%2C%22name%22%3A%22Ode%20Tunes%22%7D"><img src="images/get-it-on-obtainium.webp" width="145" height="56" alt="Get it on Obtainium"></a>
     </div>
-    <p class="soon">Google Play and F-Droid are on the way.</p>
+    <p class="soon">Testing on Google Play: <a href="https://groups.google.com/g/odetunes-testers">join the testers group</a>, then <a href="https://play.google.com/apps/testing/io.github.odetunes.android">become a tester</a>. F-Droid is on the way.</p>
   </div>
 </header>
 
@@ -352,6 +351,7 @@
         <li><h3>Private, and you can check it</h3><p>It has no internet permission, so it can't send anything anywhere, not even by mistake. Android shows this on the app's info page, so you don't have to take our word for it.</p></li>
         <li><h3>Private on screen too</h3><p>Hide the song from the lock screen, notification, car and watch, while the phone is locked or always. Keep hidden songs behind your screen lock.</p></li>
         <li><h3>Plays what others skip</h3><p>APE, WavPack and DTS, albums ripped as one file with a cue sheet, and music in folders Android doesn't list.</p></li>
+        <li><h3>Learn any part of a song</h3><p>Repeat a part with A-B, save parts by name to come back to, or save one as its own audio file. Made for learning songs and practising.</p></li>
         <li><h3>Sound that follows your headphones</h3><p>The equalizer remembers its settings for each pair of headphones and each speaker, and switches by itself when you change.</p></li>
         <li><h3>Free for good</h3><p>Open source under GPL-3.0. No ads, no accounts, no paid version.</p></li>
       </ul>
@@ -467,44 +467,51 @@
           </ul>
         </div>
       </div>
+      <p class="more">Every feature, and where to find it, is in the <a href="guide/">user guide</a>.</p>
     </div>
   </section>
 
   <section aria-labelledby="faq">
     <div class="wrap">
       <h2 id="faq">Questions</h2>
-      <details>
-        <summary>Is Ode Tunes really free?</summary>
-        <p>Yes. There are no ads, no in-app purchases and no paid version. It's open source under the GPL-3.0 licence. If you'd like to support it, there are optional donation links in the app.</p>
-      </details>
-      <details>
-        <summary>Does it work without internet?</summary>
-        <p>Yes, completely. Ode Tunes doesn't even have Android's internet permission. It plays the music files stored on your phone or SD card, and nothing you do in it leaves the phone.</p>
-      </details>
-      <details>
-        <summary>Can it stream music from Spotify, YouTube or the web?</summary>
-        <p>No. It's made only for music files you already have on your phone.</p>
-      </details>
-      <details>
-        <summary>Does it play FLAC, ALAC and other lossless files?</summary>
-        <p>Yes. It plays FLAC, ALAC, WAV, APE and WavPack, as well as MP3, AAC, Opus, Vorbis, AC-3, E-AC-3 and DTS, with gapless playback between tracks. Albums ripped as one file with a cue sheet show as separate tracks.</p>
-      </details>
-      <details>
-        <summary>Does it work with Android Auto?</summary>
-        <p>Yes. You can browse your library, search, and play by voice from your car's screen.</p>
-      </details>
-      <details>
-        <summary>Which Android versions does it support?</summary>
-        <p>Android 7.0 and newer. If you're not sure which download to pick, the universal APK works on every phone.</p>
-      </details>
-      <details>
-        <summary>Can I move my playlists and history to a new phone?</summary>
-        <p>Yes. Backup in the app saves your playlists, favourites, hidden songs, play history, equalizer presets and settings to a file you choose. Restore it on the new phone.</p>
-      </details>
-      <details>
-        <summary>How do I get updates?</summary>
-        <p>Install it through Obtainium, which checks GitHub and updates the app for you, or download each new version from the GitHub releases page.</p>
-      </details>
+      <div class="faq">
+        <details>
+          <summary>Is Ode Tunes really free?</summary>
+          <p>Yes. There are no ads, no in-app purchases and no paid version. It's open source under the GPL-3.0 licence. If you'd like to support it, there are optional donation links in the app.</p>
+        </details>
+        <details>
+          <summary>Does it work without internet?</summary>
+          <p>Yes, completely. Ode Tunes doesn't even have Android's internet permission. It plays the music files stored on your phone or SD card, and nothing you do in it leaves the phone.</p>
+        </details>
+        <details>
+          <summary>Can it stream music from Spotify, YouTube or the web?</summary>
+          <p>No. It's made only for music files you already have on your phone.</p>
+        </details>
+        <details>
+          <summary>Does it play FLAC, ALAC and other lossless files?</summary>
+          <p>Yes. It plays FLAC, ALAC, WAV, APE and WavPack, as well as MP3, AAC, Opus, Vorbis, AC-3, E-AC-3 and DTS, with gapless playback between tracks. Albums ripped as one file with a cue sheet show as separate tracks.</p>
+        </details>
+        <details>
+          <summary>Does it work with Android Auto?</summary>
+          <p>Yes. You can browse your library, search, and play by voice from your car's screen.</p>
+        </details>
+        <details>
+          <summary>Which Android versions does it support?</summary>
+          <p>Android 7.0 and newer. If you're not sure which download to pick, the universal APK works on every phone.</p>
+        </details>
+        <details>
+          <summary>Can I move my playlists and history to a new phone?</summary>
+          <p>Yes. Backup in the app saves your playlists, favourites, hidden songs, play history, equalizer presets and settings to a file you choose. Restore it on the new phone.</p>
+        </details>
+        <details>
+          <summary>Is it on Google Play?</summary>
+          <p>It's being tested there before its public release. To join: join the <a href="https://groups.google.com/g/odetunes-testers">Ode Tunes Testers</a> group with your Google account, open the <a href="https://play.google.com/apps/testing/io.github.odetunes.android">testing page</a> and tap Become a tester, then install Ode Tunes from Google Play. Updates come through Play like any app.</p>
+        </details>
+        <details>
+          <summary>How do I get updates?</summary>
+          <p>Install it through Obtainium, which checks GitHub and updates the app for you, or download each new version from the GitHub releases page.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -521,9 +528,10 @@
 <footer>
   <div class="wrap">
     <nav aria-label="Site">
+      <a href="guide/">User guide</a>
+      <a href="privacy/">Privacy policy</a>
       <a href="https://github.com/odetunes/android">Source code</a>
       <a href="https://github.com/odetunes/android/releases">Releases</a>
-      <a href="privacy/">Privacy policy</a>
       <a href="https://buymeacoffee.com/jkrishna31">Buy Me a Coffee</a>
       <a href="https://www.patreon.com/jkrishna31">Patreon</a>
       <a href="https://liberapay.com/jkrishna31">Liberapay</a>

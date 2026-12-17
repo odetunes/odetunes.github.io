@@ -3,29 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121318" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Privacy Policy · Ode Tunes</title>
 <meta name="description" content="Ode Tunes collects no data. Everything it keeps stays on your phone.">
 <link rel="canonical" href="https://odetunes.github.io/privacy/">
+<link rel="stylesheet" href="../site.css">
 <style>
-  :root { color-scheme: light dark; }
-  body {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 2.5rem 1.25rem 4rem;
-    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: 0.25rem; }
-  h2 { font-size: 1.2rem; margin-top: 2.25rem; }
-  .updated { margin-top: 0; opacity: 0.7; }
-  .summary { padding: 1rem 1.25rem; border-radius: 0.75rem; background: color-mix(in srgb, currentColor 7%, transparent); }
-  li + li { margin-top: 0.35rem; }
+  /* A document: one readable column. Shared colours, type and footer are in site.css. */
+  .doc { max-width: 44rem; padding-top: 3rem; padding-bottom: 4rem; }
+  .doc h2 { font-size: var(--h3); margin: 2.5rem 0 0; }
+  .doc p, .doc li { color: var(--body); }
+  .doc p { margin: var(--flow) 0 0; }
+  .doc ul { margin: var(--flow) 0 0; padding-left: 1.25rem; }
+  .doc li + li { margin-top: 0.4rem; }
+  .doc strong { color: var(--text); font-weight: 600; }
+  .doc code { font-size: 0.9em; padding: 0.05rem 0.35rem; border-radius: 0.35rem; background: var(--chip); color: var(--text); }
+  .updated { color: var(--muted) !important; font-size: var(--small); margin-top: 0.6rem !important; }
+  /* The short version, set apart by a line in the accent colour rather than a box. */
+  .summary { margin-top: 1.75rem !important; padding-left: 1rem; border-left: 3px solid var(--accent); font-size: var(--intro); line-height: 1.55; }
 </style>
 </head>
 <body>
-<h1>Ode Tunes Privacy Policy</h1>
+
+<header class="top">
+  <div class="in">
+    <a class="home" href="../">
+      <svg viewBox="33 34 42 40" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M37.69 52.99 39.7 37.12h28.6l2.01 15.87"/><path d="M37.69 52.99 36.12 65.5l10.34 5.38 1.58-12.5z"/><path d="M70.31 52.99 71.88 65.5l-10.34 5.38-1.58-12.5z"/></g></svg>
+      Ode Tunes
+    </a>
+    <span class="here">Privacy policy</span>
+  </div>
+</header>
+
+<main class="in doc">
+<h1 class="page-title">Ode Tunes Privacy Policy</h1>
 <p class="updated">Last updated: 14 December 2026</p>
 
 <p class="summary"><strong>In short:</strong> Ode Tunes collects no data. It has no access to the internet,
@@ -89,5 +105,23 @@ the top.</p>
 
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="https://github.com/odetunes/android/issues">open an issue on GitHub</a>.</p>
+</main>
+
+<footer>
+  <div class="in">
+    <nav aria-label="Site">
+      <a href="../">Home</a>
+      <a href="../guide/">User guide</a>
+      <a href="../privacy/">Privacy policy</a>
+      <a href="https://github.com/odetunes/android">Source code</a>
+      <a href="https://github.com/odetunes/android/releases">Releases</a>
+      <a href="https://buymeacoffee.com/jkrishna31">Buy Me a Coffee</a>
+      <a href="https://www.patreon.com/jkrishna31">Patreon</a>
+      <a href="https://liberapay.com/jkrishna31">Liberapay</a>
+    </nav>
+    <p>Ode Tunes is free software under the GPL-3.0 licence. Android is a trademark of Google LLC.</p>
+  </div>
+</footer>
+
 </body>
 </html>

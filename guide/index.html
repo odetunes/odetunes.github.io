@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide · Ode Tunes</title>
+<meta name="description" content="Every feature of Ode Tunes, the free offline music player for Android: what it does, where to find it, and how to use it.">
+<link rel="canonical" href="https://odetunes.github.io/guide/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://odetunes.github.io/guide/">
+<meta property="og:title" content="Ode Tunes user guide">
+<meta property="og:description" content="Every feature of Ode Tunes: what it does, where to find it, and how to use it.">
+<meta property="og:image" content="https://odetunes.github.io/images/og.png">
+<link rel="stylesheet" href="../site.css">
+<style>
+  /* Shared colours, type, top bar and footer are in site.css. */
+  :root { --part-gap: 3.25rem; --feature-pad: 2rem; }
+  @media (max-width: 52rem) { :root { --part-gap: 2.25rem; --feature-pad: 1.5rem; } }
+  html { scroll-padding-top: 1.5rem; }
+
+  /* Search and contents on the left, the guide on the right. */
+  .layout {
+    max-width: 74rem; margin: 0 auto; padding: 0 1.25rem;
+    display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 4rem;
+  }
+  .side {
+    position: sticky; top: 0; align-self: start;
+    max-height: 100vh; overflow-y: auto;
+    padding: 3rem 0 2rem;
+  }
+  .find label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .find input {
+    width: 100%; height: 2.6rem; padding: 0 0.9rem;
+    border: 1px solid var(--line); border-radius: 0.7rem;
+    background: var(--surface); color: var(--text);
+    font: inherit; font-size: 0.95rem;
+  }
+  .count { color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0.2rem 0; min-height: 1.4em; }
+  .toc ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .toc a {
+    display: block; padding: 0.4rem 0.75rem; border-radius: 0.5rem;
+    color: var(--muted); text-decoration: none; font-size: var(--small); line-height: 1.5;
+  }
+  .toc a:hover { color: var(--text); }
+  .toc a[aria-current] { color: var(--text); background: var(--chip); font-weight: 600; }
+  /* The open part's features, under it (added by the script). */
+  .toc a { transition: color 0.2s, background-color 0.2s; }
+  /* The list slides open and shut (rows 0fr -> 1fr) instead of jumping; while
+     shut it can't be reached with Tab either. */
+  .toc .sub {
+    display: grid; grid-template-rows: 0fr; visibility: hidden;
+    transition: grid-template-rows 0.3s ease, visibility 0s 0.3s;
+  }
+  .toc li.open > .sub { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.3s ease; }
+  .toc .sub > div { min-height: 0; overflow: hidden; }
+  .toc ul ul { margin: 0.15rem 0 0.4rem 0.75rem; padding-left: 0.5rem; border-left: 1px solid var(--line); }
+  @media (prefers-reduced-motion: reduce) { .toc a, .toc .sub, .toc li.open > .sub { transition: none; } }
+  .toc ul ul a { padding: 0.2rem 0.6rem; font-size: 0.875rem; }
+  .toc ul ul a[aria-current] { background: none; color: var(--accent); font-weight: 600; }
+
+  main { min-width: 0; padding: 3rem 0 4rem; }
+
+  /* A part: a big heading and one line about it, then its features. */
+  section { padding-top: var(--part-gap); }
+  section > h2 { font-size: var(--h2); line-height: 1.2; letter-spacing: -0.015em; margin: 0; }
+  .lede { color: var(--muted); margin: 0.5rem 0 0; font-size: var(--lede); line-height: 1.55; max-width: 38rem; }
+
+  /* A feature: words on the left, screenshots on the right, a thin line above. */
+  .feature {
+    display: grid; grid-template-columns: minmax(0, 35rem) auto; justify-content: start; gap: 0 3.5rem; align-items: start;
+    padding: var(--feature-pad) 0;
+    border-top: 1px solid var(--line);
+  }
+  .lede + .feature { margin-top: 1.5rem; }
+  .feature h3 { font-size: var(--h3); line-height: 1.3; letter-spacing: -0.005em; margin: 0 0 0.5rem; }
+  .feature h3 a { color: inherit; text-decoration: none; }
+  .feature h3 a:hover { color: var(--accent); }
+  .feature h3 a::after { content: "#"; margin-left: 0.4rem; color: var(--accent); opacity: 0; }
+  .feature h3 a:hover::after, .feature h3 a:focus-visible::after { opacity: 0.7; }
+  .feature p, .feature li { color: var(--body); }
+  .feature p { margin: var(--flow) 0 0; }
+  .feature h3 + p, .feature h3 + ul { margin-top: 0; }
+  .feature ul, .feature ol { margin: var(--flow) 0 0; padding-left: 1.25rem; }
+  .feature li + li { margin-top: 0.4rem; }
+  .feature b { font-weight: 600; color: var(--text); }
+  .feature .note, .feature .path { color: var(--muted); }
+  .feature .note { font-size: var(--small); line-height: 1.55; }
+
+  /* Where to find it, as steps: ☰ › Settings › Crossfade. */
+  .path { color: var(--muted); font-size: var(--small); line-height: 1.55; margin-top: 1rem !important; }
+  .path::before {
+    content: "Where"; display: inline-block; margin-right: 0.7rem;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+  }
+  .path b {
+    display: inline-block; padding: 0 0.45rem; border-radius: 0.4rem;
+    background: var(--chip); color: var(--text); font-weight: 500; line-height: 1.6;
+  }
+  .sep { margin: 0 0.35rem; opacity: 0.6; }
+
+  /* Screenshots: plain, rounded, with a soft shadow. */
+  .feature figure { grid-column: 2; grid-row: 1 / span 9; margin: 0.25rem 0 0; display: flex; gap: 0.9rem; }
+  .shot { display: block; border-radius: 1rem; cursor: zoom-in; }
+  .shot img { transition: transform 0.2s; }
+  .shot:hover img { transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .shot:hover img { transform: none; } }
+  .shot img {
+    display: block; width: 11.5rem;
+    border-radius: 1rem; border: 1px solid var(--line);
+    box-shadow: var(--shadow-small);
+  }
+  .shots .shot img { width: 9.5rem; }
+  .shot.bare img { border: 0; border-radius: 0; box-shadow: none; filter: drop-shadow(0 0.6rem 0.9rem rgb(0 0 0 / 0.3)); }
+
+  .none { color: var(--muted); padding: 2rem 0; }
+  .viewer {
+    border: 0; padding: 0; background: none; max-width: none; max-height: none;
+    width: 100%; height: 100%; display: grid; place-items: center; cursor: zoom-out;
+  }
+  .viewer:not([open]) { display: none; }
+  .viewer::backdrop { background: rgb(0 0 0 / 0.8); }
+  .viewer img { max-height: 92vh; max-width: 92vw; width: auto; border-radius: 1.25rem; }
+
+  /* Narrow screens: one column; search and a sideways row of parts stay at the top. */
+  @media (max-width: 52rem) {
+    html { scroll-padding-top: 8rem; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .side {
+      z-index: 1; max-height: none; overflow: visible;
+      margin: 0 -1.25rem; padding: 0.75rem 1.25rem 0.5rem;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .count:empty { display: none; }
+    .toc ul { display: flex; gap: 0.25rem; overflow-x: auto; margin: 0.6rem -1.25rem 0; padding: 0 1.25rem; scrollbar-width: none; }
+    .toc li { flex: none; }
+    .toc .sub { display: none !important; }
+    .toc a { padding: 0.25rem 0.75rem; border-radius: 999px; }
+    main { padding-top: 2rem; }
+    .feature { grid-template-columns: minmax(0, 1fr); }
+    .feature figure { grid-column: 1; grid-row: auto; margin-top: 1rem; }
+    .shot img { width: 11rem; }
+    .shots .shot img { width: min(10rem, 44vw); }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="home" href="../">
+      <svg viewBox="33 34 42 40" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M37.69 52.99 39.7 37.12h28.6l2.01 15.87"/><path d="M37.69 52.99 36.12 65.5l10.34 5.38 1.58-12.5z"/><path d="M70.31 52.99 71.88 65.5l-10.34 5.38-1.58-12.5z"/></g></svg>
+      Ode Tunes
+    </a>
+    <span class="here">User guide</span>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="side">
+  <div class="find" role="search" hidden>
+    <label for="q">Search the guide</label>
+    <input id="q" type="search" placeholder="Search features" autocomplete="off" spellcheck="false">
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <nav class="toc" aria-label="Parts of the guide">
+    <ul>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#library">Your library</a></li>
+      <li><a href="#selecting">Selecting</a></li>
+      <li><a href="#playing">Playing</a></li>
+      <li><a href="#parts">Repeating parts</a></li>
+      <li><a href="#playlists">Playlists</a></li>
+      <li><a href="#sound">Sound</a></li>
+      <li><a href="#what-shows">What shows</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#look">Look and layout</a></li>
+      <li><a href="#outside">Outside the app</a></li>
+      <li><a href="#backup">Backup</a></li>
+      <li><a href="#help">Help</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main>
+  <h1 class="page-title">User guide</h1>
+  <p class="page-intro">Everything Ode Tunes can do, where to find it, and how to use it. Names in <b>bold</b> are what you see on screen. ☰ is the menu button at the top left, which opens the sidebar.</p>
+
+  <!-- Each feature is an <article>: the search shows those whose words (and data-also) match. -->
+
+  <section id="start" aria-labelledby="start-h">
+    <h2 id="start-h">Getting started</h2>
+    <p class="lede">Opening the app for the first time, and moving around it.</p>
+
+    <article class="feature" id="music-access" data-also="permission allow storage files">
+      <div>
+        <h3><a href="#music-access">Allowing music access</a></h3>
+        <p>The first time you open Ode Tunes, it asks to see the music and audio on your phone. Tap <b>Allow access</b>. Your music stays on your phone: the app has no internet access, so nothing is ever sent anywhere.</p>
+        <p class="note">If you turned access off, the app shows <b>Open settings</b>. Allow it there under <b>Permissions</b> <span class="sep">›</span> <b>Music and audio</b>.</p>
+      </div>
+    </article>
+
+    <article class="feature" id="finding-your-way" data-also="tabs pages bottom bar navigation swipe sidebar menu home">
+      <div>
+        <h3><a href="#finding-your-way">Finding your way around</a></h3>
+        <p>The app is a set of pages: <b>Library</b> (every song), <b>Playlists</b>, <b>Artist</b>, <b>Album</b>, <b>Folder</b>, <b>Favorite</b>, <b>Queue</b> and <b>Search</b>.</p>
+        <ul>
+          <li>Tap a page in the bottom bar, or swipe sideways to move between them.</li>
+          <li>The button at the top right (<b>Search</b> at first) opens one more page.</li>
+          <li>Pages that aren't in the bar are in the sidebar: tap ☰, or swipe right on the first page.</li>
+          <li>The sidebar also has <b>Equalizer</b>, <b>Settings</b>, <b>About Us</b>, <b>Support Us</b> and <b>Report Issue</b>.</li>
+        </ul>
+        <p class="note">You can choose which pages are in the bar: see <a href="#navigation">Bottom bar and header button</a>.</p>
+      </div>
+      <figure class="shots">
+        <a class="shot" href="../images/guide/library.webp"><img src="../images/guide/library.webp" width="540" height="1200" loading="lazy" alt="The Library page: Play all and Shuffle buttons, a list of songs, the mini player, and the bottom bar with Library, Playlists, Artist, Album and Folder."></a>
+        <a class="shot" href="../images/guide/sidebar.webp"><img src="../images/guide/sidebar.webp" width="540" height="1200" loading="lazy" alt="The sidebar: Favorite, Queue, Equalizer, Settings, About Us, Support Us and Report Issue."></a>
+      </figure>
+    </article>
+
+    <article class="feature" id="refresh" data-also="rescan scan update new songs missing pull">
+      <div>
+        <h3><a href="#refresh">Finding new songs</a></h3>
+        <p>New songs show up by themselves. To check again straight away, pull down on any list, or use the menu at the top right.</p>
+        <p class="path"><b>⋮</b> (top right) <span class="sep">›</span> <b>Refresh</b></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="library" aria-labelledby="library-h">
+    <h2 id="library-h">Your library</h2>
+    <p class="lede">Browsing, sorting and searching your music, and what you can do with each song.</p>
+
+    <article class="feature" id="sort" data-also="order sorting alphabetical date added duration release">
+      <div>
+        <h3><a href="#sort">Sorting</a></h3>
+        <p>Songs can be sorted by <b>Date Added</b>, <b>Alphabetical</b>, <b>Duration</b> or <b>Release Date</b>, each up or down. Artists, albums, folders and playlists have their own choices. The list changes as soon as you pick.</p>
+        <p class="path"><b>⋮</b> (top right) <span class="sep">›</span> <b>Sort</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="albums-artists" data-also="grid list view cover art album artist">
+      <div>
+        <h3><a href="#albums-artists">Albums and artists</a></h3>
+        <p>The <b>Album</b> page shows a grid of covers and the <b>Artist</b> page shows a list. Switch either one between a grid and a list.</p>
+        <p class="path"><b>⋮</b> (top right) <span class="sep">›</span> <b>Grid view</b> or <b>List view</b></p>
+        <p>Open an album or artist to see its songs, with <b>Play all</b> and <b>Shuffle</b> at the top. On an album, tap the artist's name to go to the artist.</p>
+      </div>
+      <figure><a class="shot" href="../images/guide/albums.webp"><img src="../images/guide/albums.webp" width="540" height="1200" loading="lazy" alt="The Album page: a grid of album covers with each album's name, artist and year."></a></figure>
+    </article>
+
+    <article class="feature" id="folders" data-also="folder directory show only">
+      <div>
+        <h3><a href="#folders">Folders</a></h3>
+        <p>The <b>Folder</b> page lists every folder that has music in it. Tap one to see its songs. Each folder's <b>⋮</b> has <b>Play all</b>, <b>Shuffle</b>, <b>Show only this folder</b> and <b>Exclude folder</b>.</p>
+      </div>
+      <figure><a class="shot" href="../images/guide/folder-menu.webp"><img src="../images/guide/folder-menu.webp" width="540" height="1200" loading="lazy" alt="The Folder page with one folder's menu open: Select, Play all, Shuffle, Show only this folder and Exclude folder."></a></figure>
+    </article>
+
+    <article class="feature" id="search" data-also="find look for type">
+      <div>
+        <h3><a href="#search">Search</a></h3>
+        <p>Tap the search button at the top right and start typing. Matching artists, albums and songs appear as you type.</p>
+        <p class="path"><b>Search</b> (top right)</p>
+      </div>
+      <figure><a class="shot" href="../images/guide/search.webp"><img src="../images/guide/search.webp" width="540" height="1200" loading="lazy" alt="Search results for “mira”: one artist, two albums and a list of songs."></a></figure>
+    </article>
+
+    <article class="feature" id="song-options" data-also="three dots menu song actions play next add to queue">
+      <div>
+        <h3><a href="#song-options">Song options</a></h3>
+        <p>Tap <b>⋮</b> on any song for everything you can do with it: <b>Play</b>, <b>Play next</b>, <b>Add to queue</b>, <b>Add to Favorite</b>, <b>Add to playlist</b>, <b>Sections</b>, <b>Exclude</b>, <b>Details</b> and <b>Delete from device</b>.</p>
+        <p class="note">Most of them show a message with <b>Undo</b>, in case you tapped by mistake.</p>
+      </div>
+      <figure><a class="shot" href="../images/guide/song-options.webp"><img src="../images/guide/song-options.webp" width="540" height="1200" loading="lazy" alt="A song's options: Select, Play, Play next, Add to queue, Remove from Favorite, Add to playlist, Sections, Exclude, Details and Delete from device."></a></figure>
+    </article>
+
+    <article class="feature" id="details" data-also="info information file location bitrate sample rate format size">
+      <div>
+        <h3><a href="#details">Song details</a></h3>
+        <p>See a song's title, artist, album, year, track, length, size, format, bitrate, sample rate, when it was added and where the file is. <b>Copy location</b> copies the file's path.</p>
+        <p class="path">Song <b>⋮</b> <span class="sep">›</span> <b>Details</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="delete" data-also="remove file trash erase">
+      <div>
+        <h3><a href="#delete">Deleting a song</a></h3>
+        <p>Deletes the music file from your phone. On Android 11 and newer, it goes to the phone's trash, which keeps it for 30 days. On older phones, the app asks first.</p>
+        <p class="path">Song <b>⋮</b> <span class="sep">›</span> <b>Delete from device</b></p>
+        <p class="note">To hide a song without deleting it, use <a href="#exclude">Exclude</a> instead.</p>
+      </div>
+    </article>
+
+    <article class="feature" id="cue-sheets" data-also="cue album one file single file tracks split flac ape wavpack">
+      <div>
+        <h3><a href="#cue-sheets">Albums kept as one file (cue sheets)</a></h3>
+        <p>Some albums are ripped as one long file with a cue sheet (a <b>.cue</b> file) that marks where each track starts. Ode Tunes shows each track as its own song.</p>
+        <ul>
+          <li>Cue sheets inside FLAC, APE and WavPack files work by themselves.</li>
+          <li>For a separate .cue file, add its folder in <a href="#folders-setting">Folders</a>.</li>
+        </ul>
+        <p class="note">Deleting one of these tracks deletes the whole album file, so the app warns you first.</p>
+      </div>
+    </article>
+
+    <article class="feature" id="formats" data-also="flac alac mp3 aac opus vorbis wav ape wavpack dts ac3 lossless hi-res">
+      <div>
+        <h3><a href="#formats">File types it plays</a></h3>
+        <p>MP3, AAC, FLAC, Opus, Vorbis and WAV, plus ALAC, AC-3, E-AC-3, DTS, APE and WavPack.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="selecting" aria-labelledby="selecting-h">
+    <h2 id="selecting-h">Selecting several at once</h2>
+    <p class="lede">Doing something with many songs, albums or playlists in one go.</p>
+
+    <article class="feature" id="select" data-also="multi select bulk long press tick several many shuffle albums together combine">
+      <div>
+        <h3><a href="#select">Selecting songs, albums and more</a></h3>
+        <p>Press and hold any song, album, artist, folder or playlist to start selecting. Then tap others to add them. A bar of actions replaces the mini player: <b>Play</b>, <b>Shuffle</b>, <b>Add to queue</b>, <b>Add to playlist</b>, <b>Play next</b>, and more depending on what you picked. Press and hold an action to see its name.</p>
+        <ul>
+          <li><b>Select all</b> at the top ticks the whole list.</li>
+          <li>To shuffle several albums or playlists together, select them and tap <b>Shuffle</b>. Their songs are mixed into one list, and a song that's in two of them plays once.</li>
+          <li>Tap ✕ or press Back to stop selecting.</li>
+        </ul>
+        <p class="path">Press and hold a row, or <b>⋮</b> <span class="sep">›</span> <b>Select</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/select.webp"><img src="../images/guide/select.webp" width="540" height="1200" loading="lazy" alt="Three albums selected, with “3 selected” at the top and a bar of action buttons at the bottom."></a></figure>
+    </article>
+  </section>
+
+  <section id="playing" aria-labelledby="playing-h">
+    <h2 id="playing-h">Playing</h2>
+    <p class="lede">The players, the queue, and everything you can control while music plays.</p>
+
+    <article class="feature" id="mini-player" data-also="small player bottom bar card corner drag close">
+      <div>
+        <h3><a href="#mini-player">Mini player</a></h3>
+        <p>While a song is loaded, a small player sits above the bottom bar with previous, play/pause and next. Tap it, or drag it up, to open the full player.</p>
+        <ul>
+          <li>✕ closes it and stops playback.</li>
+          <li>It can also be a card in a corner of the screen: drag it to whichever corner you like. Choose in <b>Settings → Mini player style</b>.</li>
+        </ul>
+      </div>
+      <figure><a class="shot" href="../images/guide/playlists.webp"><img src="../images/guide/playlists.webp" width="540" height="1200" loading="lazy" alt="The mini player as a card in the bottom right corner, over the Playlists page."></a></figure>
+    </article>
+
+    <article class="feature" id="player" data-also="now playing full screen player controls seek skip swipe">
+      <div>
+        <h3><a href="#player">The full player</a></h3>
+        <p>Shows the cover, the song, and every control.</p>
+        <ul>
+          <li>Swipe the cover left for the next song, right for the previous one.</li>
+          <li>The buttons beside play/pause jump back or forward 10 seconds. Change the step in <b>Settings → Seek step</b>.</li>
+          <li>The top says where the music is playing from. Tap it to go to that album, playlist or folder.</li>
+          <li>Drag down, tap ⌄ or press Back to go back to the mini player.</li>
+        </ul>
+        <p class="path">Tap the mini player</p>
+      </div>
+      <figure class="shots">
+        <a class="shot" href="../images/guide/player.webp"><img src="../images/guide/player.webp" width="540" height="1200" loading="lazy" alt="The full player: the cover, the song name, a row of buttons for shuffle, repeat, A-B, lyrics, speed and favorite, the seek bar and the main controls."></a>
+        <a class="shot" href="../images/guide/player-menu.webp"><img src="../images/guide/player-menu.webp" width="540" height="1200" loading="lazy" alt="The player's menu: Queue, Sections, Equalizer and Sleep timer."></a>
+      </figure>
+    </article>
+
+    <article class="feature" id="shuffle-repeat" data-also="random order loop repeat one all">
+      <div>
+        <h3><a href="#shuffle-repeat">Shuffle and repeat</a></h3>
+        <p>In the full player, the first button turns shuffle on and off. The second goes from off to <b>Repeat one</b> to <b>Repeat all</b>.</p>
+        <p>Every list also has <b>Play all</b> and <b>Shuffle</b> at the top. Shuffle plays every song once, in a random order.</p>
+      </div>
+    </article>
+
+    <article class="feature" id="favorite" data-also="like heart love favourite">
+      <div>
+        <h3><a href="#favorite">Favorites</a></h3>
+        <p>Tap the heart in the full player, or use <b>Add to Favorite</b> in a song's options. Your favorites are in <b>Playlists → Favorite</b>, and on the <b>Favorite</b> page in the sidebar.</p>
+      </div>
+    </article>
+
+    <article class="feature" id="speed-pitch" data-also="tempo faster slower pitch semitone key record">
+      <div>
+        <h3><a href="#speed-pitch">Speed and pitch</a></h3>
+        <p>Play from half speed to double speed, and raise or lower the pitch by up to 12 semitones. Changing the speed keeps the pitch the same, unless you turn on <b>Pitch follows speed</b>: then slower sounds deeper and faster sounds higher, like a record.</p>
+        <p class="path">Full player <span class="sep">›</span> <b>1×</b> button</p>
+      </div>
+      <figure><a class="shot" href="../images/guide/speed.webp"><img src="../images/guide/speed.webp" width="540" height="1200" loading="lazy" alt="Speed and pitch: speed buttons from 0.5× to 2×, a pitch control with minus and plus, and the Pitch follows speed switch."></a></figure>
+    </article>
+
+    <article class="feature" id="lyrics" data-also="words text lrc karaoke synced">
+      <div>
+        <h3><a href="#lyrics">Lyrics</a></h3>
+        <p>When a song has lyrics, a lyrics button appears in the full player. Tap it to show them in place of the cover. Synced lyrics light up line by line and scroll along. Tap a line to jump to it.</p>
+        <ul>
+          <li>Lyrics can be inside the song file, or in a <b>.lrc</b> file next to it with the same name.</li>
+          <li>On Android 10 and newer, add the folder with your .lrc files in <a href="#folders-setting">Folders</a>.</li>
+        </ul>
+        <p class="path">Full player <span class="sep">›</span> lyrics button</p>
+      </div>
+      <figure><a class="shot" href="../images/guide/lyrics.webp"><img src="../images/guide/lyrics.webp" width="540" height="1200" loading="lazy" alt="The full player showing lyrics, with the line being sung highlighted."></a></figure>
+    </article>
+
+    <article class="feature" id="queue" data-also="up next play next add to queue order reorder">
+      <div>
+        <h3><a href="#queue">Queue</a></h3>
+        <p>Songs you add with <b>Play next</b> or <b>Add to queue</b> go into the queue. When it's done, the music carries on in the list you were playing.</p>
+        <ul>
+          <li>Drag the handle on the right to change the order.</li>
+          <li>Swipe a song to the left to remove it.</li>
+          <li><b>Clear</b> empties the queue. The song playing keeps playing.</li>
+          <li>Starting a new list (tapping a song, <b>Play all</b> or <b>Shuffle</b>) replaces the queue.</li>
+        </ul>
+        <p class="path">☰ <span class="sep">›</span> <b>Queue</b>, or full player <span class="sep">›</span> <b>⋮</b> <span class="sep">›</span> <b>Queue</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/queue.webp"><img src="../images/guide/queue.webp" width="540" height="1200" loading="lazy" alt="The Queue page with five songs, each with a drag handle, and a Clear button at the top."></a></figure>
+    </article>
+
+    <article class="feature" id="sleep-timer" data-also="timer stop sleep night bed fade">
+      <div>
+        <h3><a href="#sleep-timer">Sleep timer</a></h3>
+        <p>Stops the music after 15, 30, 45 or 60 minutes, after a number of minutes you type, or at the end of the song. The music fades out gently before it stops.</p>
+        <p class="path"><b>⋮</b> (top right) <span class="sep">›</span> <b>Sleep</b>, or full player <span class="sep">›</span> <b>⋮</b> <span class="sep">›</span> <b>Sleep timer</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/sleep.webp"><img src="../images/guide/sleep.webp" width="540" height="1200" loading="lazy" alt="The Sleep timer: 15, 30, 45 and 60 minutes, End of current song, and a field to type minutes."></a></figure>
+    </article>
+  </section>
+
+  <section id="parts" aria-labelledby="parts-h">
+    <h2 id="parts-h">Repeating parts of a song</h2>
+    <p class="lede">Loop part of a song, save it by name, or turn it into its own file.</p>
+
+    <article class="feature" id="ab-repeat" data-also="a-b ab loop repeat part practice section">
+      <div>
+        <h3><a href="#ab-repeat">A-B repeat</a></h3>
+        <p>Repeat one part of a song over and over, for learning or practice.</p>
+        <ol>
+          <li>Tap <b>A-B</b> in the full player where the part starts.</li>
+          <li>Let it play, or drag, to where the part ends, and tap <b>A-B</b> again. The part now repeats, shown with brackets on the seek bar.</li>
+          <li>Tap <b>A-B</b> a third time to stop.</li>
+        </ol>
+      </div>
+      <figure><a class="shot" href="../images/guide/player.webp"><img src="../images/guide/player.webp" width="540" height="1200" loading="lazy" alt="The full player with a part of the song marked by brackets on the seek bar."></a></figure>
+    </article>
+
+    <article class="feature" id="sections" data-also="saved parts bookmarks loop named chorus intro">
+      <div>
+        <h3><a href="#sections">Sections: saved parts</a></h3>
+        <p>Save a part of a song by name, like “Chorus”, to repeat it any time.</p>
+        <ul>
+          <li>After marking a part with A-B, open Sections and tap <b>Save</b> beside <b>Current loop</b>.</li>
+          <li>Or tap <b>New section</b> and set the start and end yourself, to a tenth of a second.</li>
+          <li>Tap a section to repeat it. Its <b>⋮</b> has <b>Edit section</b>, <b>Save as file</b> and <b>Delete</b>.</li>
+        </ul>
+        <p class="path">Full player <span class="sep">›</span> <b>⋮</b> <span class="sep">›</span> <b>Sections</b>, or song <b>⋮</b> <span class="sep">›</span> <b>Sections</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/sections.webp"><img src="../images/guide/sections.webp" width="540" height="1200" loading="lazy" alt="Sections for a song: the current loop with Save, then the saved sections Intro, Chorus and Synth solo, and a New section button."></a></figure>
+    </article>
+
+    <article class="feature" id="save-as-file" data-also="export cut trim clip ringtone audio file m4a">
+      <div>
+        <h3><a href="#save-as-file">Saving a part as a new audio file</a></h3>
+        <p>Turns a saved section into its own audio file (.m4a), saved wherever you choose. Handy for a ringtone or to share a part. Your original song is not changed.</p>
+        <p class="path">Sections <span class="sep">›</span> a section's <b>⋮</b> <span class="sep">›</span> <b>Save as file</b></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="playlists" aria-labelledby="playlists-h">
+    <h2 id="playlists-h">Playlists</h2>
+    <p class="lede">Your own playlists, and the lists Ode Tunes keeps for you.</p>
+
+    <article class="feature" id="playlists-page" data-also="recent top 50 most played history favorite">
+      <div>
+        <h3><a href="#playlists-page">The Playlists page</a></h3>
+        <p>At the top are three lists the app keeps for you:</p>
+        <ul>
+          <li><b>Favorite</b>: songs you marked with the heart.</li>
+          <li><b>Recent</b>: the last 100 songs you played.</li>
+          <li><b>Top 50</b>: the songs you play most.</li>
+        </ul>
+        <p>A song counts as played once you've heard half of it, or 4 minutes, whichever comes first. Skipped songs don't count.</p>
+      </div>
+      <figure><a class="shot" href="../images/guide/playlists.webp"><img src="../images/guide/playlists.webp" width="540" height="1200" loading="lazy" alt="The Playlists page: Favorite, Recent and Top 50, then Your playlists with Import and New playlist buttons."></a></figure>
+    </article>
+
+    <article class="feature" id="making-playlists" data-also="new create add rename cover delete reorder remove">
+      <div>
+        <h3><a href="#making-playlists">Making and changing playlists</a></h3>
+        <ul>
+          <li>Make one with <b>New playlist</b> on the Playlists page, or from <b>Add to playlist</b> on any song.</li>
+          <li>On a playlist's page, drag the handles to change the order.</li>
+          <li>The <b>⋮</b> at the top has <b>Rename</b>, <b>Change cover</b> (pick any picture), <b>Export</b> and <b>Delete playlist</b>. Deleting a playlist doesn't delete its songs.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feature" id="m3u" data-also="import export m3u m3u8 file move playlist other app">
+      <div>
+        <h3><a href="#m3u">Importing and exporting playlists</a></h3>
+        <p>Playlists can be saved as, and read from, M3U files (.m3u and .m3u8), which most music apps understand.</p>
+        <p class="path"><b>Playlists</b> <span class="sep">›</span> <b>Import</b>, or a playlist's <b>⋮</b> <span class="sep">›</span> <b>Export</b></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="sound" aria-labelledby="sound-h">
+    <h2 id="sound-h">Sound</h2>
+    <p class="lede">Shape how your music sounds.</p>
+
+    <article class="feature" id="equalizer" data-also="eq bass treble bands preamp headphones bluetooth speaker tune">
+      <div>
+        <h3><a href="#equalizer">Equalizer</a></h3>
+        <p>Ten bands from deep bass (31 Hz) to high treble (16 kHz), each up or down by 12 dB, and a preamp for overall loudness. Turn it on with the switch at the top.</p>
+        <p>It remembers separate settings for the phone speaker, wired headphones and each Bluetooth device, and switches by itself when you change.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Equalizer</b>, or full player <span class="sep">›</span> <b>⋮</b> <span class="sep">›</span> <b>Equalizer</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/equalizer.webp"><img src="../images/guide/equalizer.webp" width="540" height="1200" loading="lazy" alt="The Equalizer: Tuning for Phone speaker, a Preset button, the preamp and ten band sliders."></a></figure>
+    </article>
+
+    <article class="feature" id="presets" data-also="eq preset save rock pop jazz classical bass boost vocal">
+      <div>
+        <h3><a href="#presets">Equalizer presets</a></h3>
+        <p>Pick a ready-made sound (Bass Boost, Vocal, Rock, Jazz and more), or save your own with <b>Save current as preset</b>. <b>Reset</b> sets everything back to flat.</p>
+        <p class="path">Equalizer <span class="sep">›</span> <b>Preset</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/presets.webp"><img src="../images/guide/presets.webp" width="540" height="1200" loading="lazy" alt="The Presets list: Save current as preset, then Flat, Bass Boost, Treble Boost, Vocal and Rock."></a></figure>
+    </article>
+
+    <article class="feature" id="crossfade" data-also="fade blend transition overlap">
+      <div>
+        <h3><a href="#crossfade">Crossfade</a></h3>
+        <p>Each song fades into the next as it ends, over 2 to 12 seconds. Off at first. With it off, albums made to play without gaps (gapless) play straight through.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Crossfade</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="volume-levelling" data-also="replaygain replay gain loudness normalize normalise same volume">
+      <div>
+        <h3><a href="#volume-levelling">Volume levelling</a></h3>
+        <p>Makes songs play at a similar loudness, so you don't have to change the volume between them. <b>Per song</b> evens out every song; <b>Per album</b> keeps the loud and quiet parts of an album as the artist made them. It uses the ReplayGain tags in your files.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Volume levelling</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="skip-silence" data-also="silence gaps quiet">
+      <div>
+        <h3><a href="#skip-silence">Skip silence</a></h3>
+        <p>Skips quiet stretches, like long gaps between tracks.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Skip silence</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="hi-res" data-also="high resolution 24 bit 96 khz quality audiophile lossless">
+      <div>
+        <h3><a href="#hi-res">Hi-res output</a></h3>
+        <p>Plays high-resolution files at their full quality. While it's on, the equalizer, volume levelling and skip silence are off.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Hi-res output</b></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="what-shows" aria-labelledby="what-shows-h">
+    <h2 id="what-shows-h">Choosing what shows</h2>
+    <p class="lede">Decide which audio on your phone counts as music.</p>
+
+    <article class="feature" id="include-exclude" data-also="folders hide only show filter whatsapp recordings voice notes">
+      <div>
+        <h3><a href="#include-exclude">Include and exclude folders</a></h3>
+        <p>Keep things like voice recordings out of your music.</p>
+        <ul>
+          <li><b>Only these folders</b>: show only the music inside the folders you add.</li>
+          <li><b>Exclude</b>: leave folders out, along with the folders inside them.</li>
+        </ul>
+        <p>The quickest way is from the <b>Folder</b> page: a folder's <b>⋮</b> → <b>Show only this folder</b> or <b>Exclude folder</b>.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Include &amp; exclude</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/include-exclude.webp"><img src="../images/guide/include-exclude.webp" width="540" height="1200" loading="lazy" alt="Include and exclude: Only these folders with one folder, Exclude with none, and Song length."></a></figure>
+    </article>
+
+    <article class="feature" id="exclude" data-also="hide song remove from library unhide include again">
+      <div>
+        <h3><a href="#exclude">Hiding a song</a></h3>
+        <p>Removes a song from every list without deleting it. To bring it back, find it under <b>Exclude</b> in Include &amp; exclude and choose <b>Include again</b>.</p>
+        <p class="path">Song <b>⋮</b> <span class="sep">›</span> <b>Exclude</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="song-length" data-also="short long duration ringtones notification sounds minimum maximum">
+      <div>
+        <h3><a href="#song-length">Leaving out very short or long audio</a></h3>
+        <p>Hide audio shorter than 15 seconds to 1 minute, like notification sounds, or longer than 10 minutes to 1 hour, like recordings.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Include &amp; exclude</b> <span class="sep">›</span> <b>Song length</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="folders-setting" data-also="lrc cue sheet missing songs not showing unlisted add folder">
+      <div>
+        <h3><a href="#folders-setting">Folders for lyrics, cue sheets and missing music</a></h3>
+        <p>Android doesn't tell apps about every file. Add a folder here so Ode Tunes can read, in it and the folders inside it:</p>
+        <ul>
+          <li>lyrics in <b>.lrc</b> files,</li>
+          <li>cue sheets (<b>.cue</b>) that split an album file into tracks,</li>
+          <li>music files that Android doesn't list.</li>
+        </ul>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Folders</b> <span class="sep">›</span> <b>Add folder</b></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-h">
+    <h2 id="privacy-h">Privacy</h2>
+    <p class="lede">Keep what you listen to to yourself.</p>
+
+    <article class="feature" id="lock-screen-privacy" data-also="lock screen notification hide song name car watch bluetooth private">
+      <div>
+        <h3><a href="#lock-screen-privacy">Hiding the song from the lock screen</a></h3>
+        <p>Choose what the lock screen, notification, car, watch and Bluetooth screens show:</p>
+        <ul>
+          <li><b>Shown</b>: the song and its cover.</li>
+          <li><b>Hidden while locked</b>: just “Ode Tunes” while the phone is locked.</li>
+          <li><b>Always hidden</b>: just “Ode Tunes” all the time.</li>
+        </ul>
+        <p class="note">Inside the app, you always see the song.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Song details on lock screen and notification</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="lock-hidden" data-also="fingerprint face pin password protect lock excluded">
+      <div>
+        <h3><a href="#lock-hidden">Locking hidden songs</a></h3>
+        <p>Asks for your fingerprint, face or PIN before anyone can see or change what's excluded, or make or restore a backup. Needs a screen lock on the phone.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Lock hidden songs</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="no-internet" data-also="offline internet tracking ads data collect">
+      <div>
+        <h3><a href="#no-internet">No internet, no tracking</a></h3>
+        <p>Ode Tunes doesn't have Android's internet permission, so it can't send anything off your phone. You can check this on the app's info page in your phone's settings. See the <a href="../privacy/">privacy policy</a>.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="look" aria-labelledby="look-h">
+    <h2 id="look-h">Look and layout</h2>
+    <p class="lede">Make the app look and work the way you like.</p>
+
+    <article class="feature" id="theme" data-also="dark mode light mode night colours colors">
+      <div>
+        <h3><a href="#theme">Light and dark theme</a></h3>
+        <p><b>System default</b> follows your phone. Or always use <b>Light</b> or <b>Dark</b>.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Theme</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/settings.webp"><img src="../images/guide/settings.webp" width="540" height="1200" loading="lazy" alt="Settings in the light theme: Theme, Language, Start screen, Navigation, Mini player style, Blur behind bars, Colours from artwork and Bitrate in song lists."></a></figure>
+    </article>
+
+    <article class="feature" id="artwork-colours" data-also="colors colours cover art dynamic accent">
+      <div>
+        <h3><a href="#artwork-colours">Colours from the cover art</a></h3>
+        <p>Colour the player, or the whole app, to match the song's cover. Or keep your theme's colours.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Colours from artwork</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="navigation" data-also="bottom bar tabs pages order header button compact customise customize">
+      <div>
+        <h3><a href="#navigation">Bottom bar and header button</a></h3>
+        <p>Choose which 3 to 5 pages are in the bottom bar and in what order, and which page the button at the top right opens. Pages not in the bar are in the sidebar.</p>
+        <ul>
+          <li>Hold and drag a page sideways to move it. × removes it.</li>
+          <li><b>Compact bar</b> shows only the open page's name, so the bar takes less space.</li>
+          <li><b>Reset</b> puts everything back.</li>
+        </ul>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Navigation</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/navigation.webp"><img src="../images/guide/navigation.webp" width="540" height="1200" loading="lazy" alt="Navigation settings: the bottom bar's five pages, More pages to add, the header button and the Compact bar switch."></a></figure>
+    </article>
+
+    <article class="feature" id="start-screen" data-also="open first page launch">
+      <div>
+        <h3><a href="#start-screen">Start screen</a></h3>
+        <p>The page the app opens on: any page in the bottom bar, or <b>Last used</b>.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Start screen</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="language" data-also="translation language locale">
+      <div>
+        <h3><a href="#language">Language</a></h3>
+        <p>Use Ode Tunes in a different language from the rest of your phone. Available on Android 13 and newer; older phones use the phone's language.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Language</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="more-look" data-also="blur bitrate kbps transparent">
+      <div>
+        <h3><a href="#more-look">Blur and bitrate</a></h3>
+        <ul>
+          <li><b>Blur behind bars</b> softens the page behind the top bar, bottom bar and mini player (Android 12 and newer).</li>
+          <li><b>Bitrate in song lists</b> shows each song's quality in kbps under its length.</li>
+        </ul>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b></p>
+      </div>
+      <figure><a class="shot" href="../images/guide/settings-2.webp"><img src="../images/guide/settings-2.webp" width="540" height="1200" loading="lazy" alt="More settings: Lock screen buttons, Song details on lock screen and notification, Hi-res output, Skip silence, Volume levelling, Crossfade, Seek step and Include and exclude."></a></figure>
+    </article>
+  </section>
+
+  <section id="outside" aria-labelledby="outside-h">
+    <h2 id="outside-h">Outside the app</h2>
+    <p class="lede">Widgets, the lock screen, your car and your headphones.</p>
+
+    <article class="feature" id="widgets" data-also="home screen widget round circle pill square">
+      <div>
+        <h3><a href="#widgets">Home-screen widgets</a></h3>
+        <p>Add the Ode Tunes widget from your home screen's widget list, then resize it: a wide bar, a square, a bigger card, or a circle. Each widget has its own settings for its <b>Background</b>, its <b>Shape</b> (Rounded or Round) and <b>Live playback</b> (a moving progress bar).</p>
+        <p class="path">Home screen <span class="sep">›</span> press and hold <span class="sep">›</span> <b>Widgets</b> <span class="sep">›</span> Ode Tunes. To change one later, press and hold it.</p>
+      </div>
+      <figure class="shots">
+        <a class="shot bare" href="../images/screens/widget-square.webp"><img src="../images/screens/widget-square.webp" width="300" height="352" loading="lazy" alt="A square widget with the cover art and playback buttons."></a>
+        <a class="shot bare" href="../images/screens/widget-round.webp"><img src="../images/screens/widget-round.webp" width="300" height="300" loading="lazy" alt="A round widget with the cover art and playback buttons."></a>
+      </figure>
+    </article>
+
+    <article class="feature" id="lock-screen-buttons" data-also="notification controls lock screen shuffle repeat close">
+      <div>
+        <h3><a href="#lock-screen-buttons">Lock screen and notification controls</a></h3>
+        <p>Control the music from the lock screen and the notification. Besides previous, play and next, choose the two extra buttons: <b>Shuffle and close</b>, <b>Repeat and close</b>, or <b>Shuffle and repeat</b>.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Lock screen buttons</b></p>
+      </div>
+    </article>
+
+    <article class="feature" id="android-auto" data-also="car android auto driving">
+      <div>
+        <h3><a href="#android-auto">Android Auto</a></h3>
+        <p>Browse your playlists, albums, artists and songs on your car's screen, search, and ask by voice.</p>
+      </div>
+    </article>
+
+    <article class="feature" id="voice" data-also="google assistant voice hey play">
+      <div>
+        <h3><a href="#voice">Playing by voice</a></h3>
+        <p>Ask your phone's assistant to “play <i>a song, album or artist</i> on Ode Tunes”.</p>
+      </div>
+    </article>
+
+    <article class="feature" id="headphones" data-also="bluetooth earphones headset unplug call buttons resume pause">
+      <div>
+        <h3><a href="#headphones">Headphones, Bluetooth and calls</a></h3>
+        <ul>
+          <li>Unplugging or disconnecting your headphones pauses the music, so it never plays on the speaker by surprise.</li>
+          <li>After a call, the music carries on only if the same headphones or speaker are still connected.</li>
+          <li>The play button on headphones or in the car works even when the app is closed, and picks up where you left off.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="backup" aria-labelledby="backup-h">
+    <h2 id="backup-h">Backup</h2>
+    <p class="lede">Keep your playlists and settings safe, or move them to a new phone.</p>
+
+    <article class="feature" id="back-up" data-also="backup restore new phone move transfer save export import">
+      <div>
+        <h3><a href="#back-up">Back up and restore</a></h3>
+        <p><b>Back up</b> saves your playlists, favorites, hidden songs, play history, saved sections, equalizer presets and settings to one file, wherever you choose. Your music files aren't in it.</p>
+        <p>On a new phone, copy your music over, then use <b>Restore</b> with that file. Songs are matched by where they are on the phone.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Settings</b> <span class="sep">›</span> <b>Back up</b> or <b>Restore</b></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="help" aria-labelledby="help-h">
+    <h2 id="help-h">Help and support</h2>
+    <p class="lede">Getting help, and helping the app.</p>
+
+    <article class="feature" id="report" data-also="bug problem issue help contact feedback idea">
+      <div>
+        <h3><a href="#report">Reporting a problem</a></h3>
+        <p>Found a bug or have an idea? <b>Report Issue</b> opens the project's issue page on GitHub in your browser.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>Report Issue</b>, or go to <a href="https://github.com/odetunes/android/issues">github.com/odetunes/android/issues</a></p>
+      </div>
+    </article>
+
+    <article class="feature" id="about" data-also="version licenses donate support">
+      <div>
+        <h3><a href="#about">About and supporting the app</a></h3>
+        <p><b>About Us</b> shows the version, the open-source licences and the privacy policy. <b>Support Us</b> has ways to help, if you'd like to.</p>
+        <p class="path">☰ <span class="sep">›</span> <b>About Us</b> or <b>Support Us</b></p>
+      </div>
+    </article>
+  </section>
+
+  <dialog class="viewer" id="viewer" aria-label="Screenshot"><img alt=""></dialog>
+
+  <p class="none" id="none" hidden>No features match. Try another word, or <a href="https://github.com/odetunes/android/issues">ask on GitHub</a>.</p>
+</main>
+</div>
+
+<footer>
+  <div class="in">
+    <nav aria-label="Site">
+      <a href="../">Home</a>
+      <a href="../guide/">User guide</a>
+      <a href="../privacy/">Privacy policy</a>
+      <a href="https://github.com/odetunes/android">Source code</a>
+      <a href="https://github.com/odetunes/android/releases">Releases</a>
+      <a href="https://buymeacoffee.com/jkrishna31">Buy Me a Coffee</a>
+      <a href="https://www.patreon.com/jkrishna31">Patreon</a>
+      <a href="https://liberapay.com/jkrishna31">Liberapay</a>
+    </nav>
+    <p>Ode Tunes is free software under the GPL-3.0 licence. Android is a trademark of Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+  // Search: a feature shows when every word typed is in its text (or data-also).
+  // Without JavaScript the search box stays hidden and the whole guide shows.
+  (() => {
+    const box = document.querySelector('.find');
+    const input = document.getElementById('q');
+    const count = document.getElementById('count');
+    const none = document.getElementById('none');
+    const toc = document.querySelector('.toc');
+    const sections = [...document.querySelectorAll('main section')];
+    const fold = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const features = [...document.querySelectorAll('.feature')].map(el => ({
+      el, text: fold(el.textContent + ' ' + (el.dataset.also || '') + ' ' + el.id.replace(/-/g, ' ')),
+    }));
+    box.hidden = false;
+
+    function apply() {
+      const words = fold(input.value).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const f of features) {
+        const match = words.every(w => f.text.includes(w));
+        f.el.hidden = !match;
+        if (match) shown++;
+      }
+      for (const s of sections) s.hidden = !s.querySelector('.feature:not([hidden])');
+      toc.hidden = words.length > 0;
+      none.hidden = shown > 0;
+      count.textContent = words.length ? (shown === 1 ? '1 feature' : shown + ' features') : '';
+      const url = new URL(location);
+      if (words.length) url.searchParams.set('q', input.value); else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }
+
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', e => { if (e.key === 'Escape' && input.value) { input.value = ''; apply(); } });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) { input.value = q; apply(); }
+
+    // Contents: mark the part being read. On narrow screens the row of parts
+    // scrolls sideways (only itself, never the page) to keep that part in view.
+    const list = toc.querySelector('ul');
+    const links = new Map([...toc.querySelectorAll('a')].map(a => [a.hash.slice(1), a]));
+    let current;
+    function mark(id) {
+      const link = links.get(id);
+      if (!link || link === current) return;
+      current?.removeAttribute('aria-current');
+      current?.parentElement.classList.remove('open');
+      link.setAttribute('aria-current', 'true');
+      link.parentElement.classList.add('open');
+      current = link;
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: link.offsetLeft - list.offsetLeft - 20, behavior: 'smooth' });
+      }
+    }
+    // The parts crossing a band near the top of the screen; the first one is "current".
+    const seen = new Set();
+    const watch = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
+      }
+      const top = sections.find(s => seen.has(s));
+      if (top) mark(top.id);
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    sections.forEach(s => watch.observe(s));
+    mark(sections[0].id);
+
+    // Under each part in the sidebar, its features; only the open part's show.
+    const featureLinks = new Map();
+    for (const section of sections) {
+      const li = links.get(section.id).parentElement;
+      const sub = document.createElement('ul');
+      for (const f of section.querySelectorAll('.feature')) {
+        const a = document.createElement('a');
+        a.href = '#' + f.id;
+        a.textContent = f.querySelector('h3').textContent;
+        const item = document.createElement('li');
+        item.append(a);
+        sub.append(item);
+        featureLinks.set(f.id, a);
+      }
+      const clip = document.createElement('div');
+      clip.append(sub);
+      const wrap = document.createElement('div');
+      wrap.className = 'sub';
+      wrap.append(clip);
+      li.append(wrap);
+    }
+    let currentFeature;
+    const seenFeatures = new Set();
+    const featureWatch = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) seenFeatures.add(e.target); else seenFeatures.delete(e.target);
+      }
+      const top = features.find(f => seenFeatures.has(f.el));
+      const link = top && featureLinks.get(top.el.id);
+      if (!link || link === currentFeature) return;
+      currentFeature?.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'true');
+      currentFeature = link;
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    features.forEach(f => featureWatch.observe(f.el));
+
+    // A screenshot opens full size over the page; a tap or Esc closes it.
+    const viewer = document.getElementById('viewer');
+    const big = viewer.querySelector('img');
+    document.addEventListener('click', e => {
+      const shot = e.target.closest('.shot');
+      if (!shot) return;
+      e.preventDefault();
+      const img = shot.querySelector('img');
+      big.src = img.src;
+      big.alt = img.alt;
+      viewer.showModal();
+    });
+    viewer.addEventListener('click', () => viewer.close());
+  })();
+</script>
+</body>
+</html>
