@@ -5,6 +5,7 @@
 :root {
   --bg: #f7f8fc;
   --surface: #ffffff;
+  --footer: #fbfcfe;
   --text: #1b1a22;
   --body: #393b47;
   --muted: #585a68;
@@ -28,6 +29,7 @@
   :root {
     --bg: #121318;
     --surface: #1b1c22;
+    --footer: #16171d;
     --text: #ececf1;
     --body: #cfd0da;
     --muted: #a7aab9;
@@ -65,8 +67,9 @@ body {
 }
 a { color: var(--accent); }
 a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.25rem; }
-h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
-p, li { text-wrap: pretty; }
+h1, h2, h3 { line-height: 1.2; }
+/* Keeps a name with a hyphen, like AC-3, on one line. */
+.nowrap { white-space: nowrap; }
 .in { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
 
 /* Top bar of the inner pages: the way back to the home page, and where you are. */
@@ -82,9 +85,48 @@ p, li { text-wrap: pretty; }
 .page-intro { color: var(--muted); margin: 0.85rem 0 0; max-width: 38rem; font-size: var(--intro); line-height: 1.55; }
 
 /* Footer, the same on every page. */
-footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; text-align: center; color: var(--muted); font-size: var(--small); }
+/* A shade lighter than the page, to set the footer apart. */
+footer { background: var(--footer); border-top: 1px solid var(--line); padding: 2rem 0 3rem; text-align: center; color: var(--muted); font-size: var(--small); }
+footer .home { margin-bottom: 1.25rem; font-size: var(--size); }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
 footer nav a { color: var(--muted); text-decoration: none; }
 footer nav a:hover { color: var(--accent); text-decoration: underline; }
 /* The licence line: the quietest text on the page. */
 footer p { margin: 0; font-size: 0.8125rem; color: var(--tertiary); }
+
+/* Umbrellas, seen from above, drawn with shapes each page defines once in .umb-defs.
+   A black tint, so what is behind shows through. Every page has one behind its footer;
+   the home page also has one hanging at the top and small ones between sections. */
+.umb {
+  --umb: #000; --umb-a: 0.5; --sheen: #fff; --pa: 0.05; --streak: 0.08;
+  --edge: #fff; --edge-a: 0.32; --glow-a: 0.09; --seam: #000; --seam-a: 0.55;
+  --ridge-a: 0.16; --ribglow: 0.22; --cap: #d9dbe2;
+  pointer-events: none; overflow: visible;
+}
+@media (prefers-color-scheme: light) {
+  .umb {
+    --umb: #14161d; --umb-a: 0.1; --pa: 0.25; --streak: 0.5;
+    --edge: #14161d; --edge-a: 0.3; --glow-a: 0.07; --seam: #14161d; --seam-a: 0.18;
+    --ridge-a: 0.7; --ribglow: 0.8; --cap: #8a8e9a;
+  }
+}
+.umb .body { fill: var(--umb); fill-opacity: var(--umb-a); }
+.umb .panels { fill: var(--sheen); fill-opacity: var(--pa); }
+.umb .streak { fill: none; stroke: var(--sheen); stroke-opacity: var(--streak); stroke-width: 90; stroke-linecap: round; }
+.umb .glow { fill: none; stroke: var(--edge); stroke-width: 40; stroke-opacity: var(--glow-a); }
+.umb .hem { fill: none; stroke: var(--edge); stroke-width: 18; stroke-opacity: calc(var(--glow-a) * 0.6); }
+.umb .rim { fill: none; stroke: var(--edge); stroke-opacity: var(--edge-a); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.umb .ribglow { fill: none; stroke: var(--sheen); stroke-opacity: var(--ribglow); stroke-width: 7; }
+.umb .seam { fill: none; stroke: var(--seam); stroke-opacity: var(--seam-a); stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.umb .ridge { fill: none; stroke: var(--sheen); stroke-opacity: var(--ridge-a); stroke-width: 1px; vector-effect: non-scaling-stroke; transform: translate(1.5px, 0); }
+.umb .tip, .umb .hub { fill: var(--cap); fill-opacity: 0.35; stroke: var(--cap); stroke-opacity: 0.6; stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.umb .hub-dot { fill: var(--cap); fill-opacity: 0.6; }
+.umb-defs { position: absolute; width: 0; height: 0; }
+
+/* Behind the footer, rising from the bottom of the page: the top umbrella turned over.
+   Fainter, so the links stay easy to read. */
+footer { position: relative; overflow: hidden; isolation: isolate; }
+.umb.foot { position: absolute; bottom: 0; left: 50%; translate: -50% 0; z-index: -1; width: 75rem; height: 18.75rem; opacity: 0.75; }
+
+/* The default disc is heavy next to body text, most of all on phone screens. */
+ul > li::marker { font-size: 0.8em; }

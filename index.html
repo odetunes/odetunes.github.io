@@ -106,7 +106,7 @@
   .hero {
     position: relative;
     overflow: hidden;
-    padding: 5rem 0 4rem;
+    padding: 7.5rem 0 4rem;
     text-align: center;
   }
   .hero .wrap { position: relative; z-index: 1; }
@@ -169,10 +169,15 @@
       radial-gradient(ellipse 30em 22em at 50% 48%, var(--bg) 35%, transparent 100%),
       linear-gradient(to bottom, transparent 75%, var(--bg));
   }
-  .logo { width: 4.5rem; height: auto; color: var(--logo); }
+  /* The bottom margin leaves room for the umbrella's hem between the logo and the title. */
+  .logo { width: 4.5rem; height: auto; color: var(--logo); margin-bottom: 4.25rem; }
   .hero h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin: 1rem 0 0.5rem; letter-spacing: -0.02em; }
   .pitch { font-size: clamp(1.15rem, 3vw, 1.4rem); margin: 0 auto; max-width: 34rem; }
   .sub { color: var(--muted); margin: 0.75rem auto 2rem; max-width: 34rem; }
+  @media (max-width: 48rem) {
+    .pitch { line-height: 1.45; }
+    .sub { line-height: 1.35; }
+  }
   .get { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: center; }
   .button {
     display: inline-flex; align-items: center; gap: 0.6rem;
@@ -192,32 +197,57 @@
   @media (max-width: 48rem) { .shots { grid-template-columns: repeat(2, 1fr); } }
   .shots img { width: 100%; height: auto; display: block; border-radius: 1rem; }
 
-  section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+  /* Each section opens with a small umbrella that divides it from the one before,
+     with the same space above and below it. */
+  section { padding: 0 0 3.5rem; }
   section > .wrap > h2 { font-size: var(--h2); letter-spacing: -0.015em; text-align: center; margin: 0 0 1.75rem; }
 
   /* Features: a picture on one side, words on the other, swapping sides each row. */
+  /* The phone keeps its own width and the words sit next to it: the pair is
+     centred on the page, not each spread over half of it. */
   .feature {
-    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem 4rem;
+    display: grid; grid-template-columns: auto minmax(0, 32rem); justify-content: center; align-items: center; gap: 2rem 5rem;
     padding: 2.5rem 0;
   }
+  .feature:nth-of-type(even) { grid-template-columns: minmax(0, 32rem) auto; }
   .feature:nth-of-type(even) .art { order: 2; }
   .art { display: flex; justify-content: center; }
-  .feature h3 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 0 0 0.75rem; letter-spacing: -0.01em; }
-  .feature .lead { font-size: 1.15rem; margin: 0 0 1rem; }
+  /* Below the section title "What it does" in size, as its parts. */
+  .feature h3 { font-size: 1.5rem; margin: 0 0 0.75rem; letter-spacing: -0.01em; }
+  /* A "go further" action, not a link inside a sentence: accent, no underline, an arrow. */
+  .to-guide { margin: 1.25rem 0 0; font-size: var(--small); }
+  .to-guide a {
+    color: var(--accent); font-weight: 500; text-decoration: none; text-underline-offset: 0.2em;
+  }
+  .to-guide a:hover { text-decoration: underline; }
+  /* A rounded chevron, larger than the words. */
+  .to-guide svg {
+    /* Kept on the last word's line (nowrap), so it never wraps on its own. */
+    /* The view box is cropped to the chevron itself, so the gap is only the margin. */
+    width: 0.65em; height: 1.3em; margin-left: 0.3em; vertical-align: -0.3em; fill: none; stroke: currentColor;
+    stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s;
+  }
+  .to-guide a:hover svg { transform: translateX(0.2em); }
+  @media (prefers-reduced-motion: reduce) { .to-guide a:hover svg { transform: none; } }
+  .feature .lead { margin: 0 0 1rem; line-height: 1.5; font-size: calc(var(--size) - 1px); }
+  .feature li { line-height: 1.5; }
   .feature ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
   .feature li + li { margin-top: 0.35rem; }
   @media (max-width: 48rem) {
-    .feature { grid-template-columns: 1fr; text-align: left; }
+    .feature, .feature:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); text-align: left; }
+    .feature h3 { font-size: 1.3rem; }
     .feature:nth-of-type(even) .art { order: 0; }
     .phone { width: 13.5rem; --screen-r: 0.6rem; }
   }
 
   /* Widgets laid out like stickers. */
-  .stickers { position: relative; width: 20rem; height: 22rem; }
-  .stickers img { position: absolute; filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 0.35)); }
-  .stickers .bar { width: 18rem; top: 0; left: 1rem; transform: rotate(-4deg); }
-  .stickers .square { width: 9.5rem; top: 6.5rem; left: 0; transform: rotate(-6deg); }
-  .stickers .round { width: 9.5rem; top: 9rem; right: 0; transform: rotate(7deg); }
+  /* Widgets laid out like stickers. Sized in em, with em = 1/20 of the screen
+     width at most, so the group (20em wide) shrinks to fit narrow phones. */
+  .stickers { position: relative; font-size: min(1rem, (100vw - 2.5rem) / 20); width: 20em; height: 22em; }
+  .stickers img { position: absolute; filter: drop-shadow(0 1em 1.25em rgb(0 0 0 / 0.35)); }
+  .stickers .bar { width: 18em; top: 0; left: 1em; transform: rotate(-4deg); }
+  .stickers .square { width: 9.5em; top: 6.5em; left: 0; transform: rotate(-6deg); }
+  .stickers .round { width: 9.5em; top: 9em; right: 0; transform: rotate(7deg); }
 
   /* A drawn lock screen whose media controls show only "Ode Tunes". */
   .lock {
@@ -246,7 +276,7 @@
   /* Why Ode Tunes: short points on cards, as many a row as fit. */
   .why .intro { max-width: 40rem; color: var(--muted); margin: -0.75rem auto 2.75rem; text-align: center; font-size: var(--lede); }
   .why ul {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2.75rem 2.5rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 2.75rem 2.5rem;
     list-style: none; margin: 0; padding: 0;
   }
   /* No boxes: a short accent line above each point. */
@@ -261,7 +291,7 @@
   details { border-bottom: 1px solid var(--line); }
   summary {
     display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
-    padding: 1.15rem 0.25rem; cursor: pointer; font-weight: 600; list-style: none;
+    padding: 1.15rem 0.25rem; cursor: pointer; font-weight: 500; list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
   summary:hover { color: var(--accent); }
@@ -270,25 +300,51 @@
     border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
     transform: translateY(-25%) rotate(45deg); transition: transform 0.2s;
   }
-  details[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
-  /* Padding, not margin: the opening animation measures padding, and a margin would
-     snap in at its end. */
-  details p { color: var(--body); margin: 0; padding: 0 0.25rem 1.3rem; max-width: 42rem; }
-  /* Where the browser can, the answer slides open instead of appearing at once. */
-  @supports (interpolate-size: allow-keywords) {
-    .faq { interpolate-size: allow-keywords; }
-    details::details-content { height: 0; overflow: clip; transition: height 0.25s ease, content-visibility 0.25s allow-discrete; }
-    details[open]::details-content { height: auto; }
-  }
+  details[open]:not(.closing) > summary::after { transform: translateY(25%) rotate(-135deg); }
+  /* Padding, not margin: the opening animation measures the answer's box, and a margin
+     would snap in at its end. */
+  details p { color: var(--body); font-size: 0.9375em; margin: 0; padding: 0 0.25rem 1.3rem; max-width: 42rem; }
   @media (prefers-reduced-motion: reduce) {
-    summary::after, details::details-content { transition: none; }
+    summary::after { transition: none; }
   }
 
   .more { margin: 1.5rem 0 0; font-size: 1.1rem; text-align: center; }
   .about p { max-width: 44rem; margin-left: auto; margin-right: auto; color: var(--muted); }
+  /* The umbrella colours and parts are in site.css. The top one hangs from the page edge
+     with the logo under its bottom panel, and a small whole one divides the sections. */
+  /* Its centre is 413.5px above the page; only the lower panels show. */
+  .umb.hang { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 75rem; height: 18.75rem; }
+  @media (max-width: 48rem) { .umb.hang { scale: 0.5; transform-origin: 50% 0; top: 6rem; } }
+
+  /* Small enough that the rings and the edge are drawn bolder to stay visible. */
+  .umb.mini {
+    display: block; width: 4.5rem; height: 4.5rem; margin: 0 auto 3.5rem;
+    --edge-a: 0.55; --glow-a: 0.2; --ridge-a: 0.35; --ribglow: 0.35; --pa: 0.08;
+  }
+  @media (prefers-color-scheme: light) { .umb.mini { --umb-a: 0.16; --edge-a: 0.4; --seam-a: 0.5; --cap: #6e7280; } }
+  .umb.mini + h2 { margin-top: 0; }
 </style>
 </head>
 <body>
+<svg class="umb-defs" aria-hidden="true">
+  <defs>
+    <filter id="umb-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="umb-rib" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="umb-wide" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+    <path id="umb-hero" d="M-695.5 -900L-695.5 -599.8C-678.7 -563.6 -659.3 -530.4 -644.8 -500.4C-630.3 -470.5 -620.9 -443.8 -620.1 -417.4C-619.3 -391 -627.1 -364.6 -640.7 -335.3C-654.2 -305.9 -673.3 -273.4 -690.5 -237.7A14 14 0 0 0 -685.9 -220.5C-653.9 -198.7 -622 -180.5 -595.9 -162.3C-569.8 -144.1 -549.8 -125.8 -536.9 -103.5C-524.1 -81.2 -518.2 -54.7 -515.5 -23C-512.8 8.6 -513 45.4 -510.1 84A14 14 0 0 0 -497.5 96.6C-458.9 99.5 -422.1 99.3 -390.5 102C-358.8 104.7 -332.3 110.6 -310 123.4C-287.7 136.3 -269.4 156.3 -251.2 182.4C-233 208.5 -214.8 240.4 -193 272.4A14 14 0 0 0 -175.8 277C-141 260.2 -109.2 241.7 -80.4 228.2C-51.6 214.7 -25.8 206.5 0 206.5C25.8 206.5 51.6 214.7 80.4 228.2C109.2 241.7 141 260.2 175.8 277A14 14 0 0 0 193 272.4C214.8 240.4 233 208.5 251.2 182.4C269.4 156.3 287.7 136.3 310 123.4C332.3 110.6 358.8 104.7 390.5 102C422.1 99.3 458.9 99.5 497.5 96.6A14 14 0 0 0 510.1 84C513 45.4 512.8 8.6 515.5 -23C518.2 -54.7 524.1 -81.2 536.9 -103.5C549.8 -125.8 569.8 -144.1 595.9 -162.3C622 -180.5 653.9 -198.7 685.9 -220.5A14 14 0 0 0 690.5 -237.7C673.7 -272.5 655.2 -304.3 641.7 -333.1C628.2 -361.9 620 -387.7 620 -413.5C620 -439.3 628.2 -465.1 641.7 -493.9C655.2 -522.7 673.7 -554.5 690.5 -589.3A14 14 0 0 0 685.9 -606.5C653.1 -628.8 620.4 -647.4 594 -666.1C567.5 -684.7 547.6 -703.6 535 -726.9C522.5 -750.2 517.3 -778 514.9 -811.2C512.6 -844.4 512.7 -882.9 509.1 -922.6L509.1 -900Z"/>
+    <clipPath id="umb-hero-inside"><use href="#umb-hero"/></clipPath>
+    <path id="umb-hero-panels" d="M0 -413.5L-753.4 -211.6L-551.5 138ZM0 -413.5L-201.9 339.9L201.9 339.9ZM0 -413.5L551.5 138L753.4 -211.6ZM0 -413.5L753.4 -615.4L551.5 -965Z"/>
+    <path id="umb-hero-streaks" d="M0 -413.5L-600 -413.5M0 -413.5L-519.6 -113.5M0 -413.5L-300 106.1M0 -413.5L0 186.5M0 -413.5L300 106.1M0 -413.5L519.6 -113.5M0 -413.5L600 -413.5M0 -413.5L519.6 -713.5"/>
+    <path id="umb-hero-ribs" d="M0 -413.5L-492 78.5M0 -413.5L-180.1 258.6M0 -413.5L180.1 258.6M0 -413.5L492 78.5"/>
+    <path id="umb-hero-rings" d="M-490.2 82.7A6 6 0 1 0 -502.2 82.7A6 6 0 1 0 -490.2 82.7M-175.6 264.4A6 6 0 1 0 -187.6 264.4A6 6 0 1 0 -175.6 264.4M187.6 264.4A6 6 0 1 0 175.6 264.4A6 6 0 1 0 187.6 264.4M502.2 82.7A6 6 0 1 0 490.2 82.7A6 6 0 1 0 502.2 82.7"/>
+    <path id="umb-full" d="M-175.8 690.5C-141 673.7 -109.2 655.2 -80.4 641.7C-51.6 628.2 -25.8 620 0 620C25.8 620 51.6 628.2 80.4 641.7C109.2 655.2 141 673.7 175.8 690.5A14 14 0 0 0 193 685.9C214.8 653.9 233 622 251.2 595.9C269.4 569.8 287.7 549.8 310 536.9C332.3 524.1 358.8 518.2 390.5 515.5C422.1 512.8 458.9 513 497.5 510.1A14 14 0 0 0 510.1 497.5C513 458.9 512.8 422.1 515.5 390.5C518.2 358.8 524.1 332.3 536.9 310C549.8 287.7 569.8 269.4 595.9 251.2C622 233 653.9 214.8 685.9 193A14 14 0 0 0 690.5 175.8C673.7 141 655.2 109.2 641.7 80.4C628.2 51.6 620 25.8 620 0C620 -25.8 628.2 -51.6 641.7 -80.4C655.2 -109.2 673.7 -141 690.5 -175.8A14 14 0 0 0 685.9 -193C653.9 -214.8 622 -233 595.9 -251.2C569.8 -269.4 549.8 -287.7 536.9 -310C524.1 -332.3 518.2 -358.8 515.5 -390.5C512.8 -422.1 513 -458.9 510.1 -497.5A14 14 0 0 0 497.5 -510.1C458.9 -513 422.1 -512.8 390.5 -515.5C358.8 -518.2 332.3 -524.1 310 -536.9C287.7 -549.8 269.4 -569.8 251.2 -595.9C233 -622 214.8 -653.9 193 -685.9A14 14 0 0 0 175.8 -690.5C141 -673.7 109.2 -655.2 80.4 -641.7C51.6 -628.2 25.8 -620 0 -620C-25.8 -620 -51.6 -628.2 -80.4 -641.7C-109.2 -655.2 -141 -673.7 -175.8 -690.5A14 14 0 0 0 -193 -685.9C-214.8 -653.9 -233 -622 -251.2 -595.9C-269.4 -569.8 -287.7 -549.8 -310 -536.9C-332.3 -524.1 -358.8 -518.2 -390.5 -515.5C-422.1 -512.8 -458.9 -513 -497.5 -510.1A14 14 0 0 0 -510.1 -497.5C-513 -458.9 -512.8 -422.1 -515.5 -390.5C-518.2 -358.8 -524.1 -332.3 -536.9 -310C-549.8 -287.7 -569.8 -269.4 -595.9 -251.2C-622 -233 -653.9 -214.8 -685.9 -193A14 14 0 0 0 -690.5 -175.8C-673.7 -141 -655.2 -109.2 -641.7 -80.4C-628.2 -51.6 -620 -25.8 -620 0C-620 25.8 -628.2 51.6 -641.7 80.4C-655.2 109.2 -673.7 141 -690.5 175.8A14 14 0 0 0 -685.9 193C-653.9 214.8 -622 233 -595.9 251.2C-569.8 269.4 -549.8 287.7 -536.9 310C-524.1 332.3 -518.2 358.8 -515.5 390.5C-512.8 422.1 -513 458.9 -510.1 497.5A14 14 0 0 0 -497.5 510.1C-458.9 513 -422.1 512.8 -390.5 515.5C-358.8 518.2 -332.3 524.1 -310 536.9C-287.7 549.8 -269.4 569.8 -251.2 595.9C-233 622 -214.8 653.9 -193 685.9A14 14 0 0 0 -175.8 690.5Z"/>
+    <clipPath id="umb-full-inside"><use href="#umb-full"/></clipPath>
+    <path id="umb-full-panels" d="M0 0L201.9 753.4L551.5 551.5ZM0 0L753.4 201.9L753.4 -201.9ZM0 0L551.5 -551.5L201.9 -753.4ZM0 0L-201.9 -753.4L-551.5 -551.5ZM0 0L-753.4 -201.9L-753.4 201.9ZM0 0L-551.5 551.5L-201.9 753.4Z"/>
+    <path id="umb-full-streaks" d="M0 0L0 600M0 0L300 519.6M0 0L519.6 300M0 0L600 0M0 0L519.6 -300M0 0L300 -519.6M0 0L0 -600M0 0L-300 -519.6M0 0L-519.6 -300M0 0L-600 0M0 0L-519.6 300M0 0L-300 519.6"/>
+    <path id="umb-full-ribs" d="M-4.1 15.5L-168.2 627.9M4.1 15.5L168.2 627.9M11.3 11.3L459.6 459.6M15.5 4.1L627.9 168.2M15.5 -4.1L627.9 -168.2M11.3 -11.3L459.6 -459.6M4.1 -15.5L168.2 -627.9M-4.1 -15.5L-168.2 -627.9M-11.3 -11.3L-459.6 -459.6M-15.5 -4.1L-627.9 -168.2M-15.5 4.1L-627.9 168.2M-11.3 11.3L-459.6 459.6"/>
+    <path id="umb-mini-rings" d="M-150.4 651A24 24 0 1 0 -198.4 651A24 24 0 1 0 -150.4 651M198.4 651A24 24 0 1 0 150.4 651A24 24 0 1 0 198.4 651M500.6 476.6A24 24 0 1 0 452.6 476.6A24 24 0 1 0 500.6 476.6M675 174.4A24 24 0 1 0 627 174.4A24 24 0 1 0 675 174.4M675 -174.4A24 24 0 1 0 627 -174.4A24 24 0 1 0 675 -174.4M500.6 -476.6A24 24 0 1 0 452.6 -476.6A24 24 0 1 0 500.6 -476.6M198.4 -651A24 24 0 1 0 150.4 -651A24 24 0 1 0 198.4 -651M-150.4 -651A24 24 0 1 0 -198.4 -651A24 24 0 1 0 -150.4 -651M-452.6 -476.6A24 24 0 1 0 -500.6 -476.6A24 24 0 1 0 -452.6 -476.6M-627 -174.4A24 24 0 1 0 -675 -174.4A24 24 0 1 0 -627 -174.4M-627 174.4A24 24 0 1 0 -675 174.4A24 24 0 1 0 -627 174.4M-452.6 476.6A24 24 0 1 0 -500.6 476.6A24 24 0 1 0 -452.6 476.6"/>
+  </defs>
+</svg>
 
 <header class="hero">
   <div class="scene" aria-hidden="true">
@@ -307,6 +363,20 @@
     <div class="phone near" style="--x:-9%; --y:19em; --w:18em; --r:-16deg"><img src="images/screens/lyrics.webp" width="560" height="1252" alt=""></div>
     <div class="ui ab near" style="--x:63%; --y:30em; --w:17em; --r:-5deg"><div class="row"><span class="chip">A-B</span><span class="muted">Chorus · 1:11 – 1:58</span></div><div class="track"><span class="played"></span><span class="loop"></span><span class="mark a"></span><span class="mark b"></span><span class="handle"></span></div><div class="row muted"><span>1:32</span><span>4:20</span></div></div>
   </div>
+  <svg class="umb hang" viewBox="-600 0 1200 300" aria-hidden="true">
+    <use href="#umb-hero" class="body"/>
+    <g clip-path="url(#umb-hero-inside)">
+      <use href="#umb-hero-panels" class="panels"/>
+      <use href="#umb-hero-streaks" class="streak" filter="url(#umb-wide)"/>
+      <use href="#umb-hero" class="glow" filter="url(#umb-soft)"/>
+      <use href="#umb-hero" class="hem"/>
+      <use href="#umb-hero-ribs" class="ribglow" filter="url(#umb-rib)"/>
+      <use href="#umb-hero-ribs" class="seam"/>
+      <use href="#umb-hero-ribs" class="ridge"/>
+    </g>
+    <use href="#umb-hero" class="rim"/>
+    <use href="#umb-hero-rings" class="tip"/>
+  </svg>
   <div class="wrap">
     <svg class="logo" viewBox="33 34 42 40" aria-hidden="true">
       <g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -345,6 +415,21 @@
 
   <section class="why" aria-labelledby="why">
     <div class="wrap">
+      <svg class="umb mini" viewBox="-760 -760 1520 1520" aria-hidden="true">
+        <use href="#umb-full" class="body"/>
+        <g clip-path="url(#umb-full-inside)">
+          <use href="#umb-full-panels" class="panels"/>
+          <use href="#umb-full-streaks" class="streak" filter="url(#umb-wide)"/>
+          <use href="#umb-full" class="glow" filter="url(#umb-soft)"/>
+          <use href="#umb-full" class="hem"/>
+          <use href="#umb-full-ribs" class="ribglow" filter="url(#umb-rib)"/>
+          <use href="#umb-full-ribs" class="seam"/>
+          <use href="#umb-full-ribs" class="ridge"/>
+        </g>
+        <use href="#umb-full" class="rim"/>
+        <use href="#umb-mini-rings" class="tip"/>
+        <circle class="hub" r="52"/><circle class="hub-dot" r="20"/>
+      </svg>
       <h2 id="why">Why Ode Tunes</h2>
       <p class="intro">Plenty of music players are private, or open source, or full of features. Ode Tunes is all three, with a few things that are hard to find anywhere else.</p>
       <ul>
@@ -360,6 +445,21 @@
 
   <section aria-labelledby="features">
     <div class="wrap">
+      <svg class="umb mini" viewBox="-760 -760 1520 1520" aria-hidden="true">
+        <use href="#umb-full" class="body"/>
+        <g clip-path="url(#umb-full-inside)">
+          <use href="#umb-full-panels" class="panels"/>
+          <use href="#umb-full-streaks" class="streak" filter="url(#umb-wide)"/>
+          <use href="#umb-full" class="glow" filter="url(#umb-soft)"/>
+          <use href="#umb-full" class="hem"/>
+          <use href="#umb-full-ribs" class="ribglow" filter="url(#umb-rib)"/>
+          <use href="#umb-full-ribs" class="seam"/>
+          <use href="#umb-full-ribs" class="ridge"/>
+        </g>
+        <use href="#umb-full" class="rim"/>
+        <use href="#umb-mini-rings" class="tip"/>
+        <circle class="hub" r="52"/><circle class="hub-dot" r="20"/>
+      </svg>
       <h2 id="features">What it does</h2>
 
       <div class="feature">
@@ -373,6 +473,7 @@
             <li>Select several songs at once to play, queue, add to a playlist or delete</li>
             <li>Recent and most-played lists, and M3U playlist import and export</li>
           </ul>
+          <p class="to-guide"><a href="guide/#library">More on your library in the user <span class="nowrap">guide<svg viewBox="7.5 3 9 18" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></p>
         </div>
       </div>
 
@@ -386,6 +487,7 @@
             <li>Speed and pitch, separately or together like a record</li>
             <li>Repeat any part of a song, save parts by name, or save one as a new audio file</li>
           </ul>
+          <p class="to-guide"><a href="guide/#sound">More on sound in the user <span class="nowrap">guide<svg viewBox="7.5 3 9 18" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></p>
         </div>
       </div>
 
@@ -393,13 +495,14 @@
         <div class="art"><div class="phone"><img src="images/screens/lyrics.webp" width="560" height="1252" loading="lazy" alt="The player showing synced lyrics, with the current line highlighted."></div></div>
         <div>
           <h3>Plays what you have</h3>
-          <p class="lead">MP3, AAC, FLAC, Opus, Vorbis and WAV, plus ALAC, AC-3, E-AC-3, DTS, APE and WavPack through a built-in FFmpeg decoder.</p>
+          <p class="lead">MP3, AAC, FLAC, Opus, Vorbis and WAV, plus ALAC, <span class="nowrap">AC-3</span>, <span class="nowrap">E-AC-3</span>, DTS, APE and WavPack through a built-in FFmpeg decoder.</p>
           <ul>
             <li>Hi-res output plays high-resolution files at full quality</li>
             <li>Synced or plain lyrics, from .lrc files or the song's own tags</li>
             <li>Sleep timer, shuffle, repeat and a queue you can reorder</li>
             <li>Albums kept as one file with a cue sheet play as separate tracks</li>
           </ul>
+          <p class="to-guide"><a href="guide/#playing">More on playing in the user <span class="nowrap">guide<svg viewBox="7.5 3 9 18" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></p>
         </div>
       </div>
 
@@ -419,6 +522,7 @@
             <li>Android Auto: browse, search and play by voice</li>
             <li>A mini player you can drag to any corner</li>
           </ul>
+          <p class="to-guide"><a href="guide/#outside">More on widgets, your car and headphones in the user <span class="nowrap">guide<svg viewBox="7.5 3 9 18" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></p>
         </div>
       </div>
 
@@ -452,6 +556,7 @@
             <li>Protect hidden songs with your screen lock</li>
             <li>Back up playlists, favourites, history and settings to a file you choose</li>
           </ul>
+          <p class="to-guide"><a href="guide/#privacy">More on privacy in the user <span class="nowrap">guide<svg viewBox="7.5 3 9 18" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></p>
         </div>
       </div>
 
@@ -465,6 +570,7 @@
             <li>16 languages, with right-to-left layouts</li>
             <li>Works with large text, screen readers and landscape</li>
           </ul>
+          <p class="to-guide"><a href="guide/#look">More on look and layout in the user <span class="nowrap">guide<svg viewBox="7.5 3 9 18" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></p>
         </div>
       </div>
       <p class="more">Every feature, and where to find it, is in the <a href="guide/">user guide</a>.</p>
@@ -473,6 +579,21 @@
 
   <section aria-labelledby="faq">
     <div class="wrap">
+      <svg class="umb mini" viewBox="-760 -760 1520 1520" aria-hidden="true">
+        <use href="#umb-full" class="body"/>
+        <g clip-path="url(#umb-full-inside)">
+          <use href="#umb-full-panels" class="panels"/>
+          <use href="#umb-full-streaks" class="streak" filter="url(#umb-wide)"/>
+          <use href="#umb-full" class="glow" filter="url(#umb-soft)"/>
+          <use href="#umb-full" class="hem"/>
+          <use href="#umb-full-ribs" class="ribglow" filter="url(#umb-rib)"/>
+          <use href="#umb-full-ribs" class="seam"/>
+          <use href="#umb-full-ribs" class="ridge"/>
+        </g>
+        <use href="#umb-full" class="rim"/>
+        <use href="#umb-mini-rings" class="tip"/>
+        <circle class="hub" r="52"/><circle class="hub-dot" r="20"/>
+      </svg>
       <h2 id="faq">Questions</h2>
       <div class="faq">
         <details>
@@ -489,7 +610,7 @@
         </details>
         <details>
           <summary>Does it play FLAC, ALAC and other lossless files?</summary>
-          <p>Yes. It plays FLAC, ALAC, WAV, APE and WavPack, as well as MP3, AAC, Opus, Vorbis, AC-3, E-AC-3 and DTS, with gapless playback between tracks. Albums ripped as one file with a cue sheet show as separate tracks.</p>
+          <p>Yes. It plays FLAC, ALAC, WAV, APE and WavPack, as well as MP3, AAC, Opus, Vorbis, <span class="nowrap">AC-3</span>, <span class="nowrap">E-AC-3</span> and DTS, with gapless playback between tracks. Albums ripped as one file with a cue sheet show as separate tracks.</p>
         </details>
         <details>
           <summary>Does it work with Android Auto?</summary>
@@ -517,6 +638,21 @@
 
   <section class="about" aria-labelledby="about">
     <div class="wrap">
+      <svg class="umb mini" viewBox="-760 -760 1520 1520" aria-hidden="true">
+        <use href="#umb-full" class="body"/>
+        <g clip-path="url(#umb-full-inside)">
+          <use href="#umb-full-panels" class="panels"/>
+          <use href="#umb-full-streaks" class="streak" filter="url(#umb-wide)"/>
+          <use href="#umb-full" class="glow" filter="url(#umb-soft)"/>
+          <use href="#umb-full" class="hem"/>
+          <use href="#umb-full-ribs" class="ribglow" filter="url(#umb-rib)"/>
+          <use href="#umb-full-ribs" class="seam"/>
+          <use href="#umb-full-ribs" class="ridge"/>
+        </g>
+        <use href="#umb-full" class="rim"/>
+        <use href="#umb-mini-rings" class="tip"/>
+        <circle class="hub" r="52"/><circle class="hub-dot" r="20"/>
+      </svg>
       <h2 id="about">About</h2>
       <p>Ode Tunes is made by one developer, <a href="https://github.com/jkrishna31">Krishna</a>, a web engineer by trade. Android and Kotlin were new ground, so the app was built with the help of <a href="https://claude.com">Claude</a>, Anthropic's AI assistant, as a coding partner for that side. Every feature was designed, reviewed and tested on real devices by Krishna. All of its code is <a href="https://github.com/odetunes/android">public on GitHub</a>, so anyone can check what it does.</p>
       <p>Found a bug or have an idea? <a href="https://github.com/odetunes/android/issues">Open an issue on GitHub</a>.</p>
@@ -526,7 +662,27 @@
 </main>
 
 <footer>
+  <svg class="umb foot" viewBox="-600 0 1200 300" aria-hidden="true">
+    <g transform="translate(0 403) scale(1 -1)">
+    <use href="#umb-hero" class="body"/>
+    <g clip-path="url(#umb-hero-inside)">
+      <use href="#umb-hero-panels" class="panels"/>
+      <use href="#umb-hero-streaks" class="streak" filter="url(#umb-wide)"/>
+      <use href="#umb-hero" class="glow" filter="url(#umb-soft)"/>
+      <use href="#umb-hero" class="hem"/>
+      <use href="#umb-hero-ribs" class="ribglow" filter="url(#umb-rib)"/>
+      <use href="#umb-hero-ribs" class="seam"/>
+      <use href="#umb-hero-ribs" class="ridge"/>
+    </g>
+    <use href="#umb-hero" class="rim"/>
+    <use href="#umb-hero-rings" class="tip"/>
+    </g>
+  </svg>
   <div class="wrap">
+    <a class="home" href="./">
+      <svg viewBox="33 34 42 40" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M37.69 52.99 39.7 37.12h28.6l2.01 15.87"/><path d="M37.69 52.99 36.12 65.5l10.34 5.38 1.58-12.5z"/><path d="M70.31 52.99 71.88 65.5l-10.34 5.38-1.58-12.5z"/></g></svg>
+      Ode Tunes
+    </a>
     <nav aria-label="Site">
       <a href="guide/">User guide</a>
       <a href="privacy/">Privacy policy</a>
@@ -540,5 +696,33 @@
   </div>
 </footer>
 
+<script>
+// Answers slide open and shut, with the Web Animations API (every current browser).
+// Only a click on the question is taken over: find-in-page, and pages with
+// scripts off, still open an answer at once.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const d of document.querySelectorAll('.faq details')) {
+    let anim = null, want = d.open;
+    d.querySelector('summary').addEventListener('click', e => {
+      if (still.matches) return;
+      e.preventDefault();
+      // A second click while it moves turns it around from where it is.
+      want = anim ? !want : !d.open;
+      const from = d.offsetHeight;
+      anim?.cancel();
+      d.open = false; const shut = d.offsetHeight;
+      d.open = true; const full = d.offsetHeight;
+      d.classList.toggle('closing', !want);
+      d.style.overflow = 'hidden';
+      anim = d.animate({ height: [from + 'px', (want ? full : shut) + 'px'] }, { duration: 250, easing: 'ease' });
+      anim.onfinish = () => {
+        anim = null; d.open = want;
+        d.classList.remove('closing'); d.style.overflow = '';
+      };
+    });
+  }
+})();
+</script>
 </body>
 </html>
